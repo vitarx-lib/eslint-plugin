@@ -18,7 +18,7 @@
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "prettier --write ./ && vitest run && rimraf dist && tsc -p tsconfig.build.json && node scripts/sync-version.mjs",
+    "build": "prettier --check ./ && vitest run && rimraf dist && tsc -p tsconfig.build.json && node scripts/sync-version.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "release": "npx change-push",

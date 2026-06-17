@@ -87,10 +87,7 @@ const App = () => (
     // spread 属性前后均有多余空格
     {
       code: "const App = () => <Comp  {...props}  a={1} />",
-      errors: [
-        { messageId: "noMultiSpaces" },
-        { messageId: "noMultiSpaces" }
-      ],
+      errors: [{ messageId: "noMultiSpaces" }, { messageId: "noMultiSpaces" }],
       output: "const App = () => <Comp {...props} a={1} />"
     }
   ]

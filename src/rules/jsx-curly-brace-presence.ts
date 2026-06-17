@@ -111,11 +111,7 @@ function buildChildNeverText(literal: TSESTree.Literal): string | null {
  * @returns 转义后的字符串
  */
 function escapeForJsString(str: string): string {
-  return str
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/\n/g, "\\n")
-    .replace(/\r/g, "\\r")
+  return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\r/g, "\\r")
 }
 
 /**

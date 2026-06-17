@@ -82,20 +82,14 @@ ruleTester.run("jsx-boolean-value [always]", rule, {
     {
       code: "const App = () => <input disabled readonly />",
       options: ["always"],
-      errors: [
-        { messageId: "booleanValueAlways" },
-        { messageId: "booleanValueAlways" }
-      ],
+      errors: [{ messageId: "booleanValueAlways" }, { messageId: "booleanValueAlways" }],
       output: "const App = () => <input disabled={true} readonly={true} />"
     },
     // always 模式：多属性混合（含非布尔属性和简写布尔属性）
     {
       code: "const App = () => <input type='text' disabled readonly value='hi' />",
       options: ["always"],
-      errors: [
-        { messageId: "booleanValueAlways" },
-        { messageId: "booleanValueAlways" }
-      ],
+      errors: [{ messageId: "booleanValueAlways" }, { messageId: "booleanValueAlways" }],
       output: "const App = () => <input type='text' disabled={true} readonly={true} value='hi' />"
     }
   ]

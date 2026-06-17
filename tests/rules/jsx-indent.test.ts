@@ -245,10 +245,7 @@ const el = <div></div>
   <span>b</span>
 </div>
       `,
-      errors: [
-        { messageId: "wrongIndent" },
-        { messageId: "wrongIndent" }
-      ]
+      errors: [{ messageId: "wrongIndent" }, { messageId: "wrongIndent" }]
     }
   ]
 })

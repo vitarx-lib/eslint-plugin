@@ -47,7 +47,10 @@ function getChildExpressions(node: TSESTree.Node): TSESTree.Node[] {
     case "LogicalExpression":
       return [node.left, node.right]
     case "CallExpression":
-      return [node.callee, ...node.arguments.filter((arg): arg is TSESTree.Expression => arg.type !== "SpreadElement")]
+      return [
+        node.callee,
+        ...node.arguments.filter((arg): arg is TSESTree.Expression => arg.type !== "SpreadElement")
+      ]
     case "MemberExpression": {
       // property 仅在计算访问时需要检查（如 obj[count.value]）
       const children: TSESTree.Node[] = [node.object]

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "sourceMap": false,
+    "declaration": true,
+    "newLine": "LF",
+    "strict": true,
+    "allowJs": false,
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "removeComments": false,
+    "resolveJsonModule": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": false,
+    "forceConsistentCasingInFileNames": true,
+    "useDefineForClassFields": true,
+    "jsx": "preserve",
+    "types": ["node"]
+  },
+  "include": ["src", "tests"]
+}

@@ -11,11 +11,12 @@
  * 每行一个 JSX 表达式使代码结构更清晰。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** allow 选项类型 */
-type AllowOption = "always" | "never" | "non-jsx"
+type AllowOption = 'always' | 'never' | 'non-jsx'
 
 /** 规则选项 */
 export interface RuleOptions {
@@ -23,7 +24,7 @@ export interface RuleOptions {
 }
 
 /** 规则消息 ID */
-type MessageIds = "oneExpressionPerLine"
+type MessageIds = 'oneExpressionPerLine'
 
 /** JSX 子元素节点联合类型 */
 type JSXChild = TSESTree.JSXChild
@@ -39,7 +40,8 @@ type JSXChild = TSESTree.JSXChild
 function isStringOrNumberLiteralExpr(node: TSESTree.JSXExpressionContainer): boolean {
   const expr = node.expression
   return (
-    expr.type === "Literal" && (typeof expr.value === "string" || typeof expr.value === "number")
+    expr.type === AST_NODE_TYPES.Literal &&
+    (typeof expr.value === 'string' || typeof expr.value === 'number')
   )
 }
 
@@ -58,23 +60,23 @@ function isStringOrNumberLiteralExpr(node: TSESTree.JSXExpressionContainer): boo
  */
 function isLineExclusive(child: JSXChild, allow: AllowOption): boolean {
   // "always" 模式不限制任何内容
-  if (allow === "always") return false
+  if (allow === 'always') return false
 
-  if (child.type === "JSXText") {
+  if (child.type === AST_NODE_TYPES.JSXText) {
     // 纯空白文本不占用行，无需独占
-    if (child.value.trim() === "") return false
+    if (child.value.trim() === '') return false
     // 有内容的文本仅在 "never" 模式下需独占
-    return allow === "never"
+    return allow === 'never'
   }
 
-  if (child.type === "JSXElement" || child.type === "JSXFragment") {
+  if (child.type === AST_NODE_TYPES.JSXElement || child.type === AST_NODE_TYPES.JSXFragment) {
     // JSX 元素始终需独占一行（除 "always" 模式外）
     return true
   }
 
-  if (child.type === "JSXExpressionContainer") {
+  if (child.type === AST_NODE_TYPES.JSXExpressionContainer) {
     // "never" 模式下所有表达式容器都需独占
-    if (allow === "never") return true
+    if (allow === 'never') return true
     // "non-jsx" 模式下，字符串/数字字面量可同行，其余需独占
     return !isStringOrNumberLiteralExpr(child)
   }
@@ -108,28 +110,28 @@ function groupExclusiveByLine(
 }
 
 export default createRule<readonly [RuleOptions], MessageIds>({
-  name: "jsx-one-expression-per-line",
+  name: 'jsx-one-expression-per-line',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "每行应只有一个 JSX 表达式"
+      description: '每行应只有一个 JSX 表达式'
     },
-    defaultOptions: [{ allow: "non-jsx" }],
+    defaultOptions: [{ allow: 'non-jsx' }],
     messages: {
-      oneExpressionPerLine: "每行应只有一个 JSX 表达式"
+      oneExpressionPerLine: '每行应只有一个 JSX 表达式'
     },
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
-          allow: { type: "string", enum: ["always", "never", "non-jsx"], default: "non-jsx" }
+          allow: { type: 'string', enum: ['always', 'never', 'non-jsx'], default: 'non-jsx' }
         },
         additionalProperties: false
       }
     ]
   },
   create(context) {
-    const [{ allow = "non-jsx" }] = context.options
+    const [{ allow = 'non-jsx' }] = context.options
 
     return {
       /**
@@ -148,7 +150,7 @@ export default createRule<readonly [RuleOptions], MessageIds>({
           for (let i = 1; i < nodes.length; i++) {
             context.report({
               node: nodes[i],
-              messageId: "oneExpressionPerLine"
+              messageId: 'oneExpressionPerLine'
             })
           }
         }

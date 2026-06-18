@@ -12,11 +12,11 @@
  * 默认 "never" 模式推荐使用简写 `<input disabled />` 而非 `<input disabled={true} />`。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 规则选项类型 */
-type BooleanValueOption = "never" | "always"
+type BooleanValueOption = 'never' | 'always'
 
 /**
  * 判断节点是否为布尔字面量 true。
@@ -25,7 +25,7 @@ type BooleanValueOption = "never" | "always"
  * @returns 是否为字面量 true
  */
 function isTrueLiteral(node: TSESTree.Node): boolean {
-  return node.type === "Literal" && node.value === true
+  return node.type === AST_NODE_TYPES.Literal && node.value === true
 }
 
 /**
@@ -34,35 +34,35 @@ function isTrueLiteral(node: TSESTree.Node): boolean {
  * @param value - JSX 属性值节点
  * @returns 是否为 `{true}` 表达式
  */
-function isTrueExpressionValue(value: TSESTree.JSXAttribute["value"]): boolean {
+function isTrueExpressionValue(value: TSESTree.JSXAttribute['value']): boolean {
   if (value === null) return false
-  if (value.type !== "JSXExpressionContainer") return false
+  if (value.type !== AST_NODE_TYPES.JSXExpressionContainer) return false
   return isTrueLiteral(value.expression)
 }
 
 export default createRule({
-  name: "jsx-boolean-value",
+  name: 'jsx-boolean-value',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "布尔属性简写一致性"
+      description: '布尔属性简写一致性'
     },
-    fixable: "code",
+    fixable: 'code',
     messages: {
-      booleanValue: "布尔属性不需要显式传 {true}，直接使用属性名即可",
-      booleanValueAlways: "布尔属性应显式传 {true}"
+      booleanValue: '布尔属性不需要显式传 {true}，直接使用属性名即可',
+      booleanValueAlways: '布尔属性应显式传 {true}'
     },
     schema: [
       {
-        type: "string",
-        enum: ["never", "always"],
-        default: "never"
+        type: 'string',
+        enum: ['never', 'always'],
+        default: 'never'
       }
     ]
   },
   create(context) {
     const [option] = context.options as [BooleanValueOption?]
-    const mode: BooleanValueOption = option ?? "never"
+    const mode: BooleanValueOption = option ?? 'never'
 
     return {
       /**
@@ -70,14 +70,14 @@ export default createRule({
        * @param node - JSXAttribute 节点
        */
       JSXAttribute(node: TSESTree.JSXAttribute): void {
-        if (mode === "never") {
+        if (mode === 'never') {
           // "never" 模式：禁止 disabled={true}，应使用 disabled 简写
           // false 字面量（disabled={false}）不简写，保持原样
           if (!isTrueExpressionValue(node.value)) return
 
           context.report({
             node,
-            messageId: "booleanValue",
+            messageId: 'booleanValue',
             fix(fixer) {
               // 移除从属性名末尾到属性值末尾的文本（即 "={true}"）
               return fixer.removeRange([node.name.range[1], node.value!.range[1]])
@@ -90,9 +90,9 @@ export default createRule({
 
           context.report({
             node,
-            messageId: "booleanValueAlways",
+            messageId: 'booleanValueAlways',
             fix(fixer) {
-              return fixer.insertTextAfter(node.name, "={true}")
+              return fixer.insertTextAfter(node.name, '={true}')
             }
           })
         }

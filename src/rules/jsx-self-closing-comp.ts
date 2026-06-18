@@ -12,8 +12,9 @@
  * 避免无意义的闭合标签 `<Comp></Comp>` 造成视觉噪音。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /**
  * 判断 JSX 元素的子节点是否为空或仅包含空白文本。
@@ -25,11 +26,11 @@ import { createRule } from "../utils/index.js"
  * @param children - JSX 元素的子节点数组
  * @returns 是否为空或仅空白
  */
-function isEmptyOrWhitespaceChildren(children: TSESTree.JSXElement["children"]): boolean {
+function isEmptyOrWhitespaceChildren(children: TSESTree.JSXElement['children']): boolean {
   if (children.length === 0) return true
   return children.every((child) => {
-    if (child.type !== "JSXText") return false
-    return child.value.trim() === ""
+    if (child.type !== AST_NODE_TYPES.JSXText) return false
+    return child.value.trim() === ''
   })
 }
 
@@ -51,20 +52,20 @@ function buildSelfClosingText(
   // openingText 形如 `<div className="foo">`，移除末尾 ">"
   const withoutCloseBracket = openingText.slice(0, -1)
   // 移除 ">" 前可能存在的多余空白（如 `<div >`）
-  const trimmed = withoutCloseBracket.replace(/\s+$/, "")
+  const trimmed = withoutCloseBracket.replace(/\s+$/, '')
   return `${trimmed} />`
 }
 
 export default createRule({
-  name: "jsx-self-closing-comp",
+  name: 'jsx-self-closing-comp',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "无子元素的 JSX 元素应自闭合"
+      description: '无子元素的 JSX 元素应自闭合'
     },
-    fixable: "code",
+    fixable: 'code',
     messages: {
-      selfCloseComp: "无子元素的组件应自闭合"
+      selfCloseComp: '无子元素的组件应自闭合'
     },
     schema: []
   },
@@ -84,7 +85,7 @@ export default createRule({
 
         context.report({
           node,
-          messageId: "selfCloseComp",
+          messageId: 'selfCloseComp',
           fix(fixer) {
             return fixer.replaceText(node, selfClosingText)
           }

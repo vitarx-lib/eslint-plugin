@@ -11,8 +11,9 @@
  * 不会触发视图更新，导致数据和视图不一致。
  */
 
-import { createRule, createVitarxContext } from "../utils/index.js"
-import type { TSESTree } from "@typescript-eslint/utils"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /** MemberExpression 链信息 */
 interface MemberChainInfo {
@@ -33,7 +34,7 @@ interface MemberChainInfo {
 function getMemberChainInfo(node: TSESTree.Node): MemberChainInfo | null {
   let depth = 0
   let current: TSESTree.Node = node
-  while (current.type === "MemberExpression") {
+  while (current.type === AST_NODE_TYPES.MemberExpression) {
     depth++
     current = current.object
   }
@@ -42,15 +43,15 @@ function getMemberChainInfo(node: TSESTree.Node): MemberChainInfo | null {
 }
 
 export default createRule({
-  name: "no-shallow-reactive-nested-mutation",
+  name: 'no-shallow-reactive-nested-mutation',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止修改 shallowReactive 的嵌套属性，不会触发更新"
+      description: '禁止修改 shallowReactive 的嵌套属性，不会触发更新'
     },
     messages: {
       noShallowReactiveNestedMutation:
-        "修改 shallowReactive 的嵌套属性不会触发更新，只有根级属性是响应式的"
+        '修改 shallowReactive 的嵌套属性不会触发更新，只有根级属性是响应式的'
     },
     schema: []
   },
@@ -76,9 +77,9 @@ export default createRule({
       if (info.depth <= 1) return false
 
       // 根对象必须是 Identifier
-      if (info.root.type !== "Identifier") return false
+      if (info.root.type !== AST_NODE_TYPES.Identifier) return false
 
-      return vitarxContext.isVariableFromApi(info.root, "shallowReactive")
+      return vitarxContext.isVariableFromApi(info.root, 'shallowReactive')
     }
 
     return {
@@ -86,7 +87,7 @@ export default createRule({
         if (isShallowReactiveNestedMutation(node.left)) {
           context.report({
             node,
-            messageId: "noShallowReactiveNestedMutation"
+            messageId: 'noShallowReactiveNestedMutation'
           })
         }
       },
@@ -94,7 +95,7 @@ export default createRule({
         if (isShallowReactiveNestedMutation(node.argument)) {
           context.report({
             node,
-            messageId: "noShallowReactiveNestedMutation"
+            messageId: 'noShallowReactiveNestedMutation'
           })
         }
       }

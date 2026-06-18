@@ -10,20 +10,21 @@
  * 原来的代理对象被丢弃，所有依赖该代理的响应式追踪都会失效。
  */
 
-import { createRule, createVitarxContext } from "../utils/index.js"
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /** reactive 系列 API 名称 */
-const REACTIVE_APIS: readonly string[] = ["reactive", "shallowReactive"]
+const REACTIVE_APIS: readonly string[] = ['reactive', 'shallowReactive']
 
 export default createRule({
-  name: "no-reactive-reassign",
+  name: 'no-reactive-reassign',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止对 reactive/shallowReactive 变量整体重新赋值，会丢失响应性"
+      description: '禁止对 reactive/shallowReactive 变量整体重新赋值，会丢失响应性'
     },
     messages: {
-      noReassign: "对 {{api}} 创建的变量整体赋值会丢失响应性，请修改属性或使用 ref"
+      noReassign: '对 {{api}} 创建的变量整体赋值会丢失响应性，请修改属性或使用 ref'
     },
     schema: []
   },
@@ -33,13 +34,13 @@ export default createRule({
     return {
       AssignmentExpression(node) {
         // 只检测整体赋值（left 是 Identifier），不检测属性赋值（left 是 MemberExpression）
-        if (node.left.type !== "Identifier") return
+        if (node.left.type !== AST_NODE_TYPES.Identifier) return
 
         const apiName = vitarxContext.getVariableApiName(node.left)
         if (apiName && REACTIVE_APIS.includes(apiName)) {
           context.report({
             node,
-            messageId: "noReassign",
+            messageId: 'noReassign',
             data: { api: apiName }
           })
         }

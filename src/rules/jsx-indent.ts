@@ -11,8 +11,9 @@
  * 错误的缩进会误导开发者对嵌套层级的判断。
  */
 
-import type { TSESLint, TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESLint, TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 规则选项接口 */
 interface IndentOptions {
@@ -20,7 +21,7 @@ interface IndentOptions {
 }
 
 /** 规则上下文类型 */
-type RuleContext = TSESLint.RuleContext<"wrongIndent", readonly unknown[]>
+type RuleContext = TSESLint.RuleContext<'wrongIndent', readonly unknown[]>
 
 /**
  * 从规则选项解析配置，填充默认值。
@@ -32,7 +33,7 @@ type RuleContext = TSESLint.RuleContext<"wrongIndent", readonly unknown[]>
  */
 function resolveOptions(options: readonly unknown[]): Required<IndentOptions> {
   const first = options[0]
-  if (typeof first === "number") {
+  if (typeof first === 'number') {
     return { indentMode: first }
   }
   const obj = (first ?? {}) as IndentOptions
@@ -47,7 +48,7 @@ function resolveOptions(options: readonly unknown[]): Required<IndentOptions> {
  * @returns 缩进空格数
  */
 function getLineIndent(lines: readonly string[], line: number): number {
-  const text = lines[line - 1] ?? ""
+  const text = lines[line - 1] ?? ''
   return text.match(/^(\s*)/)?.[1].length ?? 0
 }
 
@@ -58,7 +59,7 @@ function getLineIndent(lines: readonly string[], line: number): number {
  * @returns 开始标签所在行号
  */
 function getOpeningStartLine(node: TSESTree.JSXElement | TSESTree.JSXFragment): number {
-  return node.type === "JSXElement"
+  return node.type === AST_NODE_TYPES.JSXElement
     ? node.openingElement.loc.start.line
     : node.openingFragment.loc.start.line
 }
@@ -75,7 +76,7 @@ function findFirstContentLine(node: TSESTree.JSXText): number {
   const lines = node.value.split(/\r?\n/)
   let currentLine = node.loc.start.line
   for (const line of lines) {
-    if (line.trim() !== "") {
+    if (line.trim() !== '') {
       return currentLine
     }
     currentLine++
@@ -108,9 +109,9 @@ function checkChildIndent(
 
   // 根据子元素类型确定检查目标行
   let targetLine: number
-  if (child.type === "JSXText") {
+  if (child.type === AST_NODE_TYPES.JSXText) {
     // 跳过纯空白文本
-    if (child.value.trim() === "") return
+    if (child.value.trim() === '') return
     targetLine = findFirstContentLine(child)
     if (targetLine === -1) return
   } else {
@@ -130,7 +131,7 @@ function checkChildIndent(
       start: { line: targetLine, column: 0 },
       end: { line: targetLine, column: actualIndent }
     },
-    messageId: "wrongIndent",
+    messageId: 'wrongIndent',
     data: { expected: expectedIndent, actual: actualIndent },
     fix(fixer) {
       const lineStartOffset = context.sourceCode.getIndexFromLoc({
@@ -139,34 +140,34 @@ function checkChildIndent(
       })
       return fixer.replaceTextRange(
         [lineStartOffset, lineStartOffset + actualIndent],
-        " ".repeat(expectedIndent)
+        ' '.repeat(expectedIndent)
       )
     }
   })
 }
 
 export default createRule({
-  name: "jsx-indent",
+  name: 'jsx-indent',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "JSX 缩进规范"
+      description: 'JSX 缩进规范'
     },
     messages: {
-      wrongIndent: "期望缩进 {{expected}} 个空格，但实际为 {{actual}} 个空格"
+      wrongIndent: '期望缩进 {{expected}} 个空格，但实际为 {{actual}} 个空格'
     },
-    fixable: "whitespace",
+    fixable: 'whitespace',
     schema: [
       {
         oneOf: [
           {
-            type: "number",
+            type: 'number',
             enum: [2, 4]
           },
           {
-            type: "object",
+            type: 'object',
             properties: {
-              indentMode: { type: "number", enum: [2, 4] }
+              indentMode: { type: 'number', enum: [2, 4] }
             },
             additionalProperties: false
           }
@@ -182,17 +183,17 @@ export default createRule({
        * 检查 JSXElement / JSXFragment 子元素缩进。
        * @param node - JSXElement 或 JSXFragment 节点
        */
-      "JSXElement, JSXFragment"(node: TSESTree.JSXElement | TSESTree.JSXFragment): void {
+      'JSXElement, JSXFragment'(node: TSESTree.JSXElement | TSESTree.JSXFragment): void {
         const parentStartLine = getOpeningStartLine(node)
         const parentIndent = getLineIndent(context.sourceCode.lines, parentStartLine)
         const expectedIndent = parentIndent + config.indentMode
 
         for (const child of node.children) {
           if (
-            child.type === "JSXElement" ||
-            child.type === "JSXText" ||
-            child.type === "JSXExpressionContainer" ||
-            child.type === "JSXFragment"
+            child.type === AST_NODE_TYPES.JSXElement ||
+            child.type === AST_NODE_TYPES.JSXText ||
+            child.type === AST_NODE_TYPES.JSXExpressionContainer ||
+            child.type === AST_NODE_TYPES.JSXFragment
           ) {
             checkChildIndent(child, parentStartLine, expectedIndent, context)
           }

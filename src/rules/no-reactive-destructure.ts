@@ -10,20 +10,21 @@
  * 正确做法是使用 toRefs() 将属性转换为 ref，保持响应性。
  */
 
-import { createRule, createVitarxContext } from "../utils/index.js"
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /** reactive 系列 API 名称 */
-const REACTIVE_APIS: readonly string[] = ["reactive", "shallowReactive"]
+const REACTIVE_APIS: readonly string[] = ['reactive', 'shallowReactive']
 
 export default createRule({
-  name: "no-reactive-destructure",
+  name: 'no-reactive-destructure',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止解构 reactive/shallowReactive 对象，解构会丢失响应性"
+      description: '禁止解构 reactive/shallowReactive 对象，解构会丢失响应性'
     },
     messages: {
-      noDestructure: "解构 {{api}} 创建的对象会丢失响应性，请使用 toRefs() 保持响应性"
+      noDestructure: '解构 {{api}} 创建的对象会丢失响应性，请使用 toRefs() 保持响应性'
     },
     schema: []
   },
@@ -33,18 +34,18 @@ export default createRule({
     return {
       VariableDeclarator(node) {
         // 只关注解构声明（id 为 ObjectPattern）
-        if (node.id.type !== "ObjectPattern") return
+        if (node.id.type !== AST_NODE_TYPES.ObjectPattern) return
         if (!node.init) return
 
         const init = node.init
 
         // 情况1：解构变量引用 — const { name } = state
-        if (init.type === "Identifier") {
+        if (init.type === AST_NODE_TYPES.Identifier) {
           const apiName = vitarxContext.getVariableApiName(init)
           if (apiName && REACTIVE_APIS.includes(apiName)) {
             context.report({
               node,
-              messageId: "noDestructure",
+              messageId: 'noDestructure',
               data: { api: apiName }
             })
           }
@@ -52,12 +53,12 @@ export default createRule({
         }
 
         // 情况2：直接调用解构 — const { name } = reactive({})
-        if (init.type === "CallExpression") {
+        if (init.type === AST_NODE_TYPES.CallExpression) {
           for (const api of REACTIVE_APIS) {
             if (vitarxContext.isApiCall(init, api)) {
               context.report({
                 node,
-                messageId: "noDestructure",
+                messageId: 'noDestructure',
                 data: { api }
               })
               return

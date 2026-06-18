@@ -7,7 +7,7 @@
  * - 所有函数均为纯函数，无副作用
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
+import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
 
 /**
  * 判断节点是否为函数类型（声明、表达式、箭头函数）
@@ -16,9 +16,9 @@ import type { TSESTree } from "@typescript-eslint/utils"
  */
 export function isFunctionNode(node: TSESTree.Node): node is TSESTree.FunctionLike {
   return (
-    node.type === "FunctionDeclaration" ||
-    node.type === "FunctionExpression" ||
-    node.type === "ArrowFunctionExpression"
+    node.type === AST_NODE_TYPES.FunctionDeclaration ||
+    node.type === AST_NODE_TYPES.FunctionExpression ||
+    node.type === AST_NODE_TYPES.ArrowFunctionExpression
   )
 }
 
@@ -55,28 +55,28 @@ export function isInAsyncFunction(node: TSESTree.Node): boolean {
  */
 export function isPrimitiveLiteral(node: TSESTree.Node): boolean {
   // 字符串、数字、布尔值、null、BigInt 字面量
-  if (node.type === "Literal") {
+  if (node.type === AST_NODE_TYPES.Literal) {
     const valueType = typeof node.value
     return (
-      valueType === "string" ||
-      valueType === "number" ||
-      valueType === "boolean" ||
-      valueType === "bigint" ||
+      valueType === 'string' ||
+      valueType === 'number' ||
+      valueType === 'boolean' ||
+      valueType === 'bigint' ||
       node.value === null
     )
   }
 
   // 模板字符串 — 始终为 string 类型
-  if (node.type === "TemplateLiteral") {
+  if (node.type === AST_NODE_TYPES.TemplateLiteral) {
     return true
   }
 
   // 一元负号 + 数字字面量，如 -1
   return (
-    node.type === "UnaryExpression" &&
-    node.operator === "-" &&
-    node.argument.type === "Literal" &&
-    typeof node.argument.value === "number"
+    node.type === AST_NODE_TYPES.UnaryExpression &&
+    node.operator === '-' &&
+    node.argument.type === AST_NODE_TYPES.Literal &&
+    typeof node.argument.value === 'number'
   )
 }
 
@@ -94,9 +94,9 @@ export function isPrimitiveLiteral(node: TSESTree.Node): boolean {
  */
 export function isNativeHtmlElement(node: TSESTree.JSXElement): boolean {
   const tagName = node.openingElement.name
-  if (tagName.type !== "JSXIdentifier") {
+  if (tagName.type !== AST_NODE_TYPES.JSXIdentifier) {
     return false
   }
   // 原生 HTML 标签以小写字母开头且不含连字符（连字符为自定义元素）
-  return /^[a-z]/.test(tagName.name) && !tagName.name.includes("-")
+  return /^[a-z]/.test(tagName.name) && !tagName.name.includes('-')
 }

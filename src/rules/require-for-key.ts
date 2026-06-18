@@ -7,18 +7,19 @@
  * - 不检查 key 的值是否有效（静态分析无法确定）
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule, createVitarxContext } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 export default createRule({
-  name: "require-for-key",
+  name: 'require-for-key',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
-      description: "For 组件应提供 key 属性以优化列表渲染性能"
+      description: 'For 组件应提供 key 属性以优化列表渲染性能'
     },
     messages: {
-      missingKey: "For 组件缺少 key 属性，提供 key 可以帮助框架高效复用和移动 DOM 节点"
+      missingKey: 'For 组件缺少 key 属性，提供 key 可以帮助框架高效复用和移动 DOM 节点'
     },
     schema: []
   },
@@ -35,18 +36,18 @@ export default createRule({
      * @param name - JSX 元素名称节点
      * @returns 是否为 For 组件
      */
-    function isForComponent(name: TSESTree.JSXOpeningElement["name"]): boolean {
+    function isForComponent(name: TSESTree.JSXOpeningElement['name']): boolean {
       // 命名导入形式：<For>
-      if (name.type === "JSXIdentifier") {
-        return vx.getImportedApiName(name.name) === "For"
+      if (name.type === AST_NODE_TYPES.JSXIdentifier) {
+        return vx.getImportedApiName(name.name) === 'For'
       }
 
       // 命名空间导入形式：<vx.For>
-      if (name.type === "JSXMemberExpression") {
+      if (name.type === AST_NODE_TYPES.JSXMemberExpression) {
         // object 必须是 JSXIdentifier（命名空间别名，如 vx）
-        if (name.object.type !== "JSXIdentifier") return false
+        if (name.object.type !== AST_NODE_TYPES.JSXIdentifier) return false
         // property 必须是 JSXIdentifier 且名为 For
-        if (name.property.name !== "For") return false
+        if (name.property.name !== 'For') return false
         // 校验 object 是否为 vitarx 命名空间导入别名
         return vx.isVitarxNamespace(name.object.name)
       }
@@ -59,8 +60,10 @@ export default createRule({
      * @param attributes - JSX 属性节点数组
      * @returns 是否存在 key 属性
      */
-    function hasKeyAttribute(attributes: TSESTree.JSXOpeningElement["attributes"]): boolean {
-      return attributes.some((attr) => attr.type === "JSXAttribute" && attr.name.name === "key")
+    function hasKeyAttribute(attributes: TSESTree.JSXOpeningElement['attributes']): boolean {
+      return attributes.some(
+        (attr) => attr.type === AST_NODE_TYPES.JSXAttribute && attr.name.name === 'key'
+      )
     }
 
     return {
@@ -70,7 +73,7 @@ export default createRule({
 
         context.report({
           node,
-          messageId: "missingKey"
+          messageId: 'missingKey'
         })
       }
     }

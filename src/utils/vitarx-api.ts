@@ -12,47 +12,48 @@
  * - AST 通用操作（见 ast-helpers.ts）
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import type { RuleContext, Scope, SourceCode } from "@typescript-eslint/utils/ts-eslint"
+import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
+import type { RuleContext, SourceCode } from '@typescript-eslint/utils/ts-eslint'
+import { Scope } from '@typescript-eslint/utils/ts-eslint'
 
 /** vitarx 主包名 */
-const VITARX_MAIN = "vitarx"
+const VITARX_MAIN = 'vitarx'
 /** vitarx 子包前缀 */
-const VITARX_SCOPE = "@vitarx/"
+const VITARX_SCOPE = '@vitarx/'
 
 /** 生命周期钩子 API 名称集合 */
 export const VITARX_LIFECYCLE_HOOKS = [
-  "onInit",
-  "onBeforeMount",
-  "onShow",
-  "onMounted",
-  "onHide",
-  "onDispose",
-  "onError",
-  "onViewSwitch"
+  'onInit',
+  'onBeforeMount',
+  'onShow',
+  'onMounted',
+  'onHide',
+  'onDispose',
+  'onError',
+  'onViewSwitch'
 ] as const
 
 /** 组合式 Hook API 名称集合 */
 export const VITARX_COMPOSITION_HOOKS = [
-  "useId",
-  "useModel",
-  "useRef",
-  "useApp",
-  "useInstance",
-  "useView",
-  "useChildren",
-  "useFastChild",
-  "useSuspense"
+  'useId',
+  'useModel',
+  'useRef',
+  'useApp',
+  'useInstance',
+  'useView',
+  'useChildren',
+  'useFastChild',
+  'useSuspense'
 ] as const
 
 /** 创建 ref 的 API 名称集合 */
-export const VITARX_REF_APIS = ["ref", "shallowRef", "computed"] as const
+export const VITARX_REF_APIS = ['ref', 'shallowRef', 'computed'] as const
 
 /** 创建 reactive 对象的 API 名称集合 */
-export const VITARX_REACTIVE_APIS = ["reactive", "shallowReactive"] as const
+export const VITARX_REACTIVE_APIS = ['reactive', 'shallowReactive'] as const
 
 /** 创建只读代理的 API 名称集合 */
-export const VITARX_READONLY_APIS = ["readonly", "shallowReadonly"] as const
+export const VITARX_READONLY_APIS = ['readonly', 'shallowReadonly'] as const
 
 /**
  * 判断 import 来源是否为 vitarx 包。
@@ -86,22 +87,24 @@ function collectVitarxImports(sourceCode: SourceCode): ImportInfo {
   }
 
   for (const node of sourceCode.ast.body) {
-    if (node.type !== "ImportDeclaration") continue
-    if (typeof node.source.value !== "string") continue
+    if (node.type !== AST_NODE_TYPES.ImportDeclaration) continue
+    if (typeof node.source.value !== 'string') continue
     if (!isVitarxSource(node.source.value)) continue
 
     for (const spec of node.specifiers) {
       switch (spec.type) {
-        case "ImportDefaultSpecifier":
-          info.named.set(spec.local.name, "default")
+        case AST_NODE_TYPES.ImportDefaultSpecifier:
+          info.named.set(spec.local.name, 'default')
           break
-        case "ImportSpecifier": {
+        case AST_NODE_TYPES.ImportSpecifier: {
           const importedName =
-            spec.imported.type === "Identifier" ? spec.imported.name : spec.imported.value
+            spec.imported.type === AST_NODE_TYPES.Identifier
+              ? spec.imported.name
+              : spec.imported.value
           info.named.set(spec.local.name, importedName)
           break
         }
-        case "ImportNamespaceSpecifier":
+        case AST_NODE_TYPES.ImportNamespaceSpecifier:
           info.namespace.set(spec.local.name, node.source.value)
           break
       }
@@ -120,16 +123,16 @@ function collectVitarxImports(sourceCode: SourceCode): ImportInfo {
  */
 function getApiNameFromCall(call: TSESTree.CallExpression, info: ImportInfo): string | undefined {
   // 直接调用：import { ref } from 'vitarx' → ref()
-  if (call.callee.type === "Identifier") {
+  if (call.callee.type === AST_NODE_TYPES.Identifier) {
     return info.named.get(call.callee.name)
   }
 
   // 命名空间调用：import * as vx from 'vitarx' → vx.ref()
   if (
-    call.callee.type === "MemberExpression" &&
+    call.callee.type === AST_NODE_TYPES.MemberExpression &&
     !call.callee.computed &&
-    call.callee.object.type === "Identifier" &&
-    call.callee.property.type === "Identifier"
+    call.callee.object.type === AST_NODE_TYPES.Identifier &&
+    call.callee.property.type === AST_NODE_TYPES.Identifier
   ) {
     if (info.namespace.has(call.callee.object.name)) {
       return call.callee.property.name
@@ -280,11 +283,11 @@ export function createVitarxContext(
     if (!variable) return undefined
 
     const def = variable.defs[0]
-    if (!def || def.type !== "Variable") return undefined
+    if (!def || def.type !== Scope.DefinitionType.Variable) return undefined
 
     const decl = def.node
     // 变量声明的初始化表达式必须是函数调用
-    if (!decl.init || decl.init.type !== "CallExpression") return undefined
+    if (!decl.init || decl.init.type !== AST_NODE_TYPES.CallExpression) return undefined
 
     return getApiNameFromCall(decl.init, importInfo)
   }
@@ -293,10 +296,10 @@ export function createVitarxContext(
     const apiName = getVariableApiName(identifier)
     if (apiName === undefined) return false
     return (
-      apiName === "ref" ||
-      apiName === "shallowRef" ||
-      apiName === "computed" ||
-      apiName === "toRefs"
+      apiName === 'ref' ||
+      apiName === 'shallowRef' ||
+      apiName === 'computed' ||
+      apiName === 'toRefs'
     )
   }
 

@@ -7,11 +7,12 @@
  *   （async 函数返回 Promise 而非 undefined，破坏了 effect 的同步清理机制）
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule, createVitarxContext } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /** 受检测的 watch effect API 名称集合 */
-const WATCH_EFFECT_APIS = ["watchEffect", "watchPostEffect", "watchSyncEffect"] as const
+const WATCH_EFFECT_APIS = ['watchEffect', 'watchPostEffect', 'watchSyncEffect'] as const
 
 /**
  * 判断节点是否为 async 函数（箭头函数或函数表达式）。
@@ -23,20 +24,22 @@ function isAsyncFunction(
   node: TSESTree.Node
 ): node is TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression {
   return (
-    (node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression") && node.async
+    (node.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+      node.type === AST_NODE_TYPES.FunctionExpression) &&
+    node.async
   )
 }
 
 export default createRule({
-  name: "no-watch-effect-async-callback",
+  name: 'no-watch-effect-async-callback',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
       description:
-        "禁止 watchEffect / watchPostEffect / watchSyncEffect 使用 async 回调函数，以避免 onCleanup 清理函数无法正确注册"
+        '禁止 watchEffect / watchPostEffect / watchSyncEffect 使用 async 回调函数，以避免 onCleanup 清理函数无法正确注册'
     },
     messages: {
-      asyncCallback: "{{api}} 的回调函数不应是 async 函数，这会导致 onCleanup 清理函数无法正确注册"
+      asyncCallback: '{{api}} 的回调函数不应是 async 函数，这会导致 onCleanup 清理函数无法正确注册'
     },
     schema: []
   },
@@ -57,7 +60,7 @@ export default createRule({
         if (isAsyncFunction(callback)) {
           context.report({
             node: callback,
-            messageId: "asyncCallback",
+            messageId: 'asyncCallback',
             data: { api: matchedApi }
           })
         }

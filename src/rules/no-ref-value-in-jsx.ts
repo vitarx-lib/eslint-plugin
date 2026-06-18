@@ -11,8 +11,9 @@
  * 且可能导致类型错误或运行时错误。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule, createVitarxContext } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /**
  * 判断 MemberExpression 是否为 ref.value 形式。
@@ -24,10 +25,10 @@ import { createRule, createVitarxContext } from "../utils/index.js"
  * @returns 是否为 ref.value 形式，并返回 object 标识符
  */
 function matchRefValueAccess(node: TSESTree.Node): { identifier: TSESTree.Identifier } | null {
-  if (node.type !== "MemberExpression") return null
+  if (node.type !== AST_NODE_TYPES.MemberExpression) return null
   if (node.computed) return null
-  if (node.object.type !== "Identifier") return null
-  if (node.property.type !== "Identifier" || node.property.name !== "value") {
+  if (node.object.type !== AST_NODE_TYPES.Identifier) return null
+  if (node.property.type !== AST_NODE_TYPES.Identifier || node.property.name !== 'value') {
     return null
   }
   return { identifier: node.object }
@@ -43,32 +44,34 @@ function matchRefValueAccess(node: TSESTree.Node): { identifier: TSESTree.Identi
  */
 function getChildExpressions(node: TSESTree.Node): TSESTree.Node[] {
   switch (node.type) {
-    case "BinaryExpression":
-    case "LogicalExpression":
+    case AST_NODE_TYPES.BinaryExpression:
+    case AST_NODE_TYPES.LogicalExpression:
       return [node.left, node.right]
-    case "CallExpression":
+    case AST_NODE_TYPES.CallExpression:
       return [
         node.callee,
-        ...node.arguments.filter((arg): arg is TSESTree.Expression => arg.type !== "SpreadElement")
+        ...node.arguments.filter(
+          (arg): arg is TSESTree.Expression => arg.type !== AST_NODE_TYPES.SpreadElement
+        )
       ]
-    case "MemberExpression": {
+    case AST_NODE_TYPES.MemberExpression: {
       // property 仅在计算访问时需要检查（如 obj[count.value]）
       const children: TSESTree.Node[] = [node.object]
       if (node.computed) children.push(node.property)
       return children
     }
-    case "ConditionalExpression":
+    case AST_NODE_TYPES.ConditionalExpression:
       return [node.test, node.consequent, node.alternate]
-    case "UnaryExpression":
+    case AST_NODE_TYPES.UnaryExpression:
       return [node.argument]
-    case "TemplateLiteral":
+    case AST_NODE_TYPES.TemplateLiteral:
       return [...node.expressions]
-    case "ArrayExpression":
+    case AST_NODE_TYPES.ArrayExpression:
       return node.elements.filter(
         (el): el is TSESTree.Expression =>
-          el !== null && el !== undefined && el.type !== "SpreadElement"
+          el !== null && el !== undefined && el.type !== AST_NODE_TYPES.SpreadElement
       )
-    case "SpreadElement":
+    case AST_NODE_TYPES.SpreadElement:
       return [node.argument]
     default:
       return []
@@ -102,14 +105,14 @@ function findRefValueInExpression(node: TSESTree.Node): TSESTree.Identifier | nu
 }
 
 export default createRule({
-  name: "no-ref-value-in-jsx",
+  name: 'no-ref-value-in-jsx',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
-      description: "禁止在 JSX 中使用 ref.value，框架会自动解包 ref"
+      description: '禁止在 JSX 中使用 ref.value，框架会自动解包 ref'
     },
     messages: {
-      noValueInJsx: "在 JSX 中不需要使用 .value 访问 ref，框架会自动解包"
+      noValueInJsx: '在 JSX 中不需要使用 .value 访问 ref，框架会自动解包'
     },
     schema: []
   },
@@ -134,7 +137,7 @@ export default createRule({
 
         context.report({
           node,
-          messageId: "noValueInJsx"
+          messageId: 'noValueInJsx'
         })
       }
     }

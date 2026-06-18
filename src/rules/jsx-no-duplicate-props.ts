@@ -12,8 +12,9 @@
  * 这通常是复制粘贴错误，可能导致难以排查的 bug。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /**
  * 获取 JSX 属性的名称字符串。
@@ -27,20 +28,20 @@ import { createRule } from "../utils/index.js"
 function getAttributeName(
   attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute
 ): string | null {
-  if (attr.type !== "JSXAttribute") return null
-  if (attr.name.type !== "JSXIdentifier") return null
+  if (attr.type !== AST_NODE_TYPES.JSXAttribute) return null
+  if (attr.name.type !== AST_NODE_TYPES.JSXIdentifier) return null
   return attr.name.name
 }
 
 export default createRule({
-  name: "jsx-no-duplicate-props",
+  name: 'jsx-no-duplicate-props',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止重复的 JSX 属性"
+      description: '禁止重复的 JSX 属性'
     },
     messages: {
-      noDuplicateProps: "属性 {{prop}} 重复声明"
+      noDuplicateProps: '属性 {{prop}} 重复声明'
     },
     schema: []
   },
@@ -63,7 +64,7 @@ export default createRule({
             // 重复属性，报告当前（第二个）属性
             context.report({
               node: attr as TSESTree.JSXAttribute,
-              messageId: "noDuplicateProps",
+              messageId: 'noDuplicateProps',
               data: { prop: propName }
             })
           } else {

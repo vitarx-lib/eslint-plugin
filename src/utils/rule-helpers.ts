@@ -7,9 +7,9 @@
  * - 所有函数均为纯函数，无副作用
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import type { VitarxContext } from "./vitarx-api.js"
-import { isInAsyncFunction, isFunctionNode } from "./ast-helpers.js"
+import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
+import { isFunctionNode, isInAsyncFunction } from './ast-helpers.js'
+import type { VitarxContext } from './vitarx-api.js'
 
 /**
  * 检查 CallExpression 是否在 async 函数中调用了指定的 vitarx API。
@@ -54,9 +54,9 @@ export function findAsyncApiCall(
  */
 function getPropertyKeyName(property: TSESTree.Property): string | undefined {
   const key = property.key
-  if (key.type === "Identifier") return key.name
-  if (key.type === "Literal") {
-    return typeof key.value === "string" ? key.value : undefined
+  if (key.type === AST_NODE_TYPES.Identifier) return key.name
+  if (key.type === AST_NODE_TYPES.Literal) {
+    return typeof key.value === 'string' ? key.value : undefined
   }
   return undefined
 }
@@ -108,18 +108,18 @@ export function isInCallbackDirectScope(
       const parent = current.parent
       if (parent != null) {
         // 情况 1: 函数直接作为 CallExpression 的参数（如 computed(() => {...})）
-        if (parent.type === "CallExpression" && isTargetCall(parent)) {
+        if (parent.type === AST_NODE_TYPES.CallExpression && isTargetCall(parent)) {
           // 深度为 1 表示是直接回调，深度 > 1 表示在嵌套函数中
           return functionDepth === 1
         }
         // 情况 2: 函数作为对象属性的值，对象作为 CallExpression 的参数
         // 如 computed({ get: () => {...}, set: (v) => {...} })
         if (
-          parent.type === "Property" &&
+          parent.type === AST_NODE_TYPES.Property &&
           parent.parent != null &&
-          parent.parent.type === "ObjectExpression" &&
+          parent.parent.type === AST_NODE_TYPES.ObjectExpression &&
           parent.parent.parent != null &&
-          parent.parent.parent.type === "CallExpression" &&
+          parent.parent.parent.type === AST_NODE_TYPES.CallExpression &&
           isTargetCall(parent.parent.parent)
         ) {
           // 对象形式回调（如 computed 的 { get, set }）：
@@ -127,7 +127,7 @@ export function isInCallbackDirectScope(
           // setter（key 为 "set"）中修改状态是其合法职责，不应报告。
           // 由于节点位于 set 函数内时，相对任何外层目标回调均处于嵌套函数
           // （深度 > 1），此处直接返回 false 是安全的。
-          if (getPropertyKeyName(parent) !== "get") {
+          if (getPropertyKeyName(parent) !== 'get') {
             return false
           }
           return functionDepth === 1

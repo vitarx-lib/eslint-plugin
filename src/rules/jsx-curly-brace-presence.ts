@@ -12,11 +12,11 @@
  * 多余的花括号会降低代码可读性；统一花括号使用风格有助于团队协作。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 花括号存在性策略 */
-type CurlyPresence = "always" | "never"
+type CurlyPresence = 'always' | 'never'
 
 /** 规则选项 */
 export interface RuleOptions {
@@ -26,10 +26,10 @@ export interface RuleOptions {
 
 /** 规则消息 ID */
 type MessageIds =
-  | "unnecessaryCurly"
-  | "unnecessaryCurlyChild"
-  | "missingCurly"
-  | "missingCurlyChild"
+  | 'unnecessaryCurly'
+  | 'unnecessaryCurlyChild'
+  | 'missingCurly'
+  | 'missingCurlyChild'
 
 /** 双引号字符 */
 const DOUBLE_QUOTE = '"'
@@ -44,7 +44,8 @@ const SINGLE_QUOTE = "'"
  */
 function isStringOrNumberLiteral(node: TSESTree.Node): node is TSESTree.Literal {
   return (
-    node.type === "Literal" && (typeof node.value === "string" || typeof node.value === "number")
+    node.type === AST_NODE_TYPES.Literal &&
+    (typeof node.value === 'string' || typeof node.value === 'number')
   )
 }
 
@@ -60,10 +61,10 @@ function isStringOrNumberLiteral(node: TSESTree.Node): node is TSESTree.Literal 
  */
 function buildAttrNeverText(literal: TSESTree.Literal): string | null {
   const value = literal.value
-  if (typeof value === "number") {
+  if (typeof value === 'number') {
     return DOUBLE_QUOTE + String(value) + DOUBLE_QUOTE
   }
-  if (typeof value !== "string") {
+  if (typeof value !== 'string') {
     return null
   }
   const str = value
@@ -88,14 +89,14 @@ function buildAttrNeverText(literal: TSESTree.Literal): string | null {
  */
 function buildChildNeverText(literal: TSESTree.Literal): string | null {
   const value = literal.value
-  if (typeof value === "number") {
+  if (typeof value === 'number') {
     return String(value)
   }
-  if (typeof value !== "string") {
+  if (typeof value !== 'string') {
     return null
   }
   const str = value
-  if (str.includes("<") || str.includes("{")) {
+  if (str.includes('<') || str.includes('{')) {
     return null
   }
   return str
@@ -111,7 +112,7 @@ function buildChildNeverText(literal: TSESTree.Literal): string | null {
  * @returns 转义后的字符串
  */
 function escapeForJsString(str: string): string {
-  return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\r/g, "\\r")
+  return str.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r')
 }
 
 /**
@@ -123,30 +124,33 @@ function escapeForJsString(str: string): string {
  * @returns 是否为 JSX 元素或 Fragment 的直接子节点
  */
 function isJsxChild(node: TSESTree.JSXExpressionContainer): boolean {
-  return node.parent?.type === "JSXElement" || node.parent?.type === "JSXFragment"
+  return (
+    node.parent?.type === AST_NODE_TYPES.JSXElement ||
+    node.parent?.type === AST_NODE_TYPES.JSXFragment
+  )
 }
 
 export default createRule<readonly [RuleOptions], MessageIds>({
-  name: "jsx-curly-brace-presence",
+  name: 'jsx-curly-brace-presence',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "统一 JSX 中花括号的使用，移除字符串/数字字面量上不必要的花括号"
+      description: '统一 JSX 中花括号的使用，移除字符串/数字字面量上不必要的花括号'
     },
-    fixable: "code",
-    defaultOptions: [{ props: "never", children: "never" }],
+    fixable: 'code',
+    defaultOptions: [{ props: 'never', children: 'never' }],
     messages: {
-      unnecessaryCurly: "不必要的花括号",
-      unnecessaryCurlyChild: "子元素中不必要的花括号",
-      missingCurly: "属性值需要花括号包裹",
-      missingCurlyChild: "子元素需要花括号包裹"
+      unnecessaryCurly: '不必要的花括号',
+      unnecessaryCurlyChild: '子元素中不必要的花括号',
+      missingCurly: '属性值需要花括号包裹',
+      missingCurlyChild: '子元素需要花括号包裹'
     },
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
-          props: { type: "string", enum: ["always", "never"] },
-          children: { type: "string", enum: ["always", "never"] }
+          props: { type: 'string', enum: ['always', 'never'] },
+          children: { type: 'string', enum: ['always', 'never'] }
         },
         additionalProperties: false
       }
@@ -165,24 +169,24 @@ export default createRule<readonly [RuleOptions], MessageIds>({
         if (value === null) return
 
         // never 模式：属性值为 {字面量} 时报告并移除花括号
-        if (propsOption === "never" && value.type === "JSXExpressionContainer") {
+        if (propsOption === 'never' && value.type === AST_NODE_TYPES.JSXExpressionContainer) {
           if (!isStringOrNumberLiteral(value.expression)) return
           const fixText = buildAttrNeverText(value.expression)
           context.report({
             node: value,
-            messageId: "unnecessaryCurly",
+            messageId: 'unnecessaryCurly',
             fix: fixText === null ? null : (fixer) => fixer.replaceText(value, fixText)
           })
           return
         }
 
         // always 模式：属性值为字符串字面量时报告并添加花括号
-        if (propsOption === "always" && value.type === "Literal") {
-          if (typeof value.value !== "string") return
+        if (propsOption === 'always' && value.type === AST_NODE_TYPES.Literal) {
+          if (typeof value.value !== 'string') return
           const fixText = '{"' + escapeForJsString(value.value) + '"}'
           context.report({
             node: value,
-            messageId: "missingCurly",
+            messageId: 'missingCurly',
             fix: (fixer) => fixer.replaceText(value, fixText)
           })
         }
@@ -194,14 +198,14 @@ export default createRule<readonly [RuleOptions], MessageIds>({
        * @param node - JSXExpressionContainer 节点
        */
       JSXExpressionContainer(node: TSESTree.JSXExpressionContainer): void {
-        if (childrenOption !== "never") return
+        if (childrenOption !== 'never') return
         if (!isJsxChild(node)) return
         if (!isStringOrNumberLiteral(node.expression)) return
 
         const fixText = buildChildNeverText(node.expression)
         context.report({
           node,
-          messageId: "unnecessaryCurlyChild",
+          messageId: 'unnecessaryCurlyChild',
           fix: fixText === null ? null : (fixer) => fixer.replaceText(node, fixText)
         })
       },
@@ -211,14 +215,14 @@ export default createRule<readonly [RuleOptions], MessageIds>({
        * @param node - JSXText 节点
        */
       JSXText(node: TSESTree.JSXText): void {
-        if (childrenOption !== "always") return
+        if (childrenOption !== 'always') return
         // 跳过纯空白文本
-        if (node.value.trim() === "") return
+        if (node.value.trim() === '') return
 
         const fixText = '{"' + escapeForJsString(node.value) + '"}'
         context.report({
           node,
-          messageId: "missingCurlyChild",
+          messageId: 'missingCurlyChild',
           fix: (fixer) => fixer.replaceText(node, fixText)
         })
       }

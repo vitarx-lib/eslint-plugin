@@ -12,8 +12,9 @@
  * 统一命名风格可提升代码可读性和可维护性。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 原生 HTML 标签名正则：小写字母开头，后跟小写字母或数字（如 div、h1、h6） */
 const NATIVE_HTML_TAG_PATTERN = /^[a-z][a-z0-9]*$/
@@ -47,14 +48,14 @@ function isPascalCase(name: string): boolean {
 }
 
 export default createRule({
-  name: "jsx-pascal-case",
+  name: 'jsx-pascal-case',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
-      description: "组件名应为 PascalCase 格式"
+      description: '组件名应为 PascalCase 格式'
     },
     messages: {
-      pascalCase: "组件名 {{name}} 应为 PascalCase 格式"
+      pascalCase: '组件名 {{name}} 应为 PascalCase 格式'
     },
     schema: []
   },
@@ -66,7 +67,7 @@ export default createRule({
        */
       JSXOpeningElement(node: TSESTree.JSXOpeningElement): void {
         // 仅处理简单标识符形式的标签名
-        if (node.name.type !== "JSXIdentifier") return
+        if (node.name.type !== AST_NODE_TYPES.JSXIdentifier) return
 
         const tagName = node.name.name
         // 原生 HTML 标签（全小写字母）不检查
@@ -76,7 +77,7 @@ export default createRule({
 
         context.report({
           node: node.name,
-          messageId: "pascalCase",
+          messageId: 'pascalCase',
           data: { name: tagName }
         })
       }

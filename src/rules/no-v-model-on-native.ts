@@ -11,8 +11,9 @@
  * 会导致运行时错误或不符合预期的行为。原生元素应使用 value + onInput 等方式手动绑定。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule, isNativeHtmlElement } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, isNativeHtmlElement } from '../utils/index.js'
 
 /**
  * 判断 JSX 属性是否为 v-model 属性。
@@ -22,9 +23,9 @@ import { createRule, isNativeHtmlElement } from "../utils/index.js"
  */
 function isVModelAttribute(attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute): boolean {
   return (
-    attr.type === "JSXAttribute" &&
-    attr.name.type === "JSXIdentifier" &&
-    attr.name.name === "v-model"
+    attr.type === AST_NODE_TYPES.JSXAttribute &&
+    attr.name.type === AST_NODE_TYPES.JSXIdentifier &&
+    attr.name.name === 'v-model'
   )
 }
 
@@ -39,21 +40,21 @@ function isVModelAttribute(attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttri
  */
 function isOpeningElementNativeHtml(node: TSESTree.JSXOpeningElement): boolean {
   const parent = node.parent
-  if (parent == null || parent.type !== "JSXElement") {
+  if (parent == null || parent.type !== AST_NODE_TYPES.JSXElement) {
     return false
   }
   return isNativeHtmlElement(parent)
 }
 
 export default createRule({
-  name: "no-v-model-on-native",
+  name: 'no-v-model-on-native',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
-      description: "禁止在原生 HTML 元素上使用 v-model"
+      description: '禁止在原生 HTML 元素上使用 v-model'
     },
     messages: {
-      noVModelOnNative: "v-model 不应在原生 HTML 元素上使用，它仅用于组件的 modelValue 绑定"
+      noVModelOnNative: 'v-model 不应在原生 HTML 元素上使用，它仅用于组件的 modelValue 绑定'
     },
     schema: []
   },
@@ -71,7 +72,7 @@ export default createRule({
 
         context.report({
           node,
-          messageId: "noVModelOnNative"
+          messageId: 'noVModelOnNative'
         })
       }
     }

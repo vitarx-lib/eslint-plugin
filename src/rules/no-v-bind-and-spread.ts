@@ -11,8 +11,9 @@
  * 同时使用会导致编译错误或语义冲突，应选择其中一种。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /**
  * 判断 JSX 属性是否为 v-bind 属性。
@@ -24,9 +25,9 @@ import { createRule } from "../utils/index.js"
  */
 function isVBindAttribute(attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute): boolean {
   return (
-    attr.type === "JSXAttribute" &&
-    attr.name.type === "JSXIdentifier" &&
-    attr.name.name === "v-bind"
+    attr.type === AST_NODE_TYPES.JSXAttribute &&
+    attr.name.type === AST_NODE_TYPES.JSXIdentifier &&
+    attr.name.name === 'v-bind'
   )
 }
 
@@ -37,18 +38,18 @@ function isVBindAttribute(attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttrib
  * @returns 是否为 JSXSpreadAttribute
  */
 function isSpreadAttribute(attr: TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute): boolean {
-  return attr.type === "JSXSpreadAttribute"
+  return attr.type === AST_NODE_TYPES.JSXSpreadAttribute
 }
 
 export default createRule({
-  name: "no-v-bind-and-spread",
+  name: 'no-v-bind-and-spread',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止在同一元素上同时使用 v-bind 和 {...spread}"
+      description: '禁止在同一元素上同时使用 v-bind 和 {...spread}'
     },
     messages: {
-      noVBindAndSpread: "v-bind 和 {...spread} 不能同时使用，请选择其中一种"
+      noVBindAndSpread: 'v-bind 和 {...spread} 不能同时使用，请选择其中一种'
     },
     schema: []
   },
@@ -67,7 +68,7 @@ export default createRule({
 
         context.report({
           node,
-          messageId: "noVBindAndSpread"
+          messageId: 'noVBindAndSpread'
         })
       }
     }

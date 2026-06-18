@@ -11,18 +11,19 @@
  * 不会触发视图更新，导致数据和视图不一致。
  */
 
-import { createRule, createVitarxContext } from "../utils/index.js"
-import type { TSESTree } from "@typescript-eslint/utils"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 export default createRule({
-  name: "no-shallow-ref-mutation",
+  name: 'no-shallow-ref-mutation',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止修改 shallowRef 的内部属性，不会触发更新"
+      description: '禁止修改 shallowRef 的内部属性，不会触发更新'
     },
     messages: {
-      noShallowRefMutation: "修改 shallowRef 的内部属性不会触发更新，请替换整个 .value"
+      noShallowRefMutation: '修改 shallowRef 的内部属性不会触发更新，请替换整个 .value'
     },
     schema: []
   },
@@ -41,13 +42,13 @@ export default createRule({
      */
     function isValueAccess(node: TSESTree.MemberExpression): boolean {
       if (!node.computed) {
-        return node.property.type === "Identifier" && node.property.name === "value"
+        return node.property.type === AST_NODE_TYPES.Identifier && node.property.name === 'value'
       }
       // 计算访问仅匹配字符串字面量 "value"
       return (
-        node.property.type === "Literal" &&
-        typeof node.property.value === "string" &&
-        node.property.value === "value"
+        node.property.type === AST_NODE_TYPES.Literal &&
+        typeof node.property.value === 'string' &&
+        node.property.value === 'value'
       )
     }
 
@@ -63,19 +64,19 @@ export default createRule({
      */
     function isShallowRefValueMutation(node: TSESTree.Node): boolean {
       // 最外层必须是 MemberExpression（如 x.value.prop 或 x.value.a.b）
-      if (node.type !== "MemberExpression") return false
+      if (node.type !== AST_NODE_TYPES.MemberExpression) return false
 
       // 遍历 object 链，查找是否存在 shallowRef.value 前缀
       let current: TSESTree.Node = node
-      while (current.type === "MemberExpression") {
+      while (current.type === AST_NODE_TYPES.MemberExpression) {
         // 显式标注类型，避免 current = inner 形成循环类型推断（TS7022）
         const inner: TSESTree.Node = current.object
         // 检查 inner 是否为 X.value 形式，且 X 是 shallowRef 变量
         if (
-          inner.type === "MemberExpression" &&
+          inner.type === AST_NODE_TYPES.MemberExpression &&
           isValueAccess(inner) &&
-          inner.object.type === "Identifier" &&
-          vitarxContext.isVariableFromApi(inner.object, "shallowRef")
+          inner.object.type === AST_NODE_TYPES.Identifier &&
+          vitarxContext.isVariableFromApi(inner.object, 'shallowRef')
         ) {
           return true
         }
@@ -89,7 +90,7 @@ export default createRule({
         if (isShallowRefValueMutation(node.left)) {
           context.report({
             node,
-            messageId: "noShallowRefMutation"
+            messageId: 'noShallowRefMutation'
           })
         }
       },
@@ -97,7 +98,7 @@ export default createRule({
         if (isShallowRefValueMutation(node.argument)) {
           context.report({
             node,
-            messageId: "noShallowRefMutation"
+            messageId: 'noShallowRefMutation'
           })
         }
       }

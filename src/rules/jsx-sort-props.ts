@@ -11,8 +11,9 @@
  * 便于在大量属性中快速定位特定属性，减少代码审查时的认知负担。
  */
 
-import type { TSESLint, TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESLint, TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 规则选项接口 */
 interface SortPropsOptions {
@@ -22,7 +23,7 @@ interface SortPropsOptions {
 }
 
 /** 保留属性列表（reservedFirst 时排在最前） */
-const RESERVED_PROPS = ["key", "ref"]
+const RESERVED_PROPS = ['key', 'ref']
 
 /**
  * 从规则选项解析配置，填充默认值。
@@ -49,13 +50,13 @@ function resolveOptions(options: readonly unknown[]): Required<SortPropsOptions>
  * @returns 属性名称
  */
 function getAttributeName(attr: TSESTree.JSXAttribute): string {
-  if (attr.name.type === "JSXIdentifier") {
+  if (attr.name.type === AST_NODE_TYPES.JSXIdentifier) {
     return attr.name.name
   }
-  if (attr.name.type === "JSXNamespacedName") {
+  if (attr.name.type === AST_NODE_TYPES.JSXNamespacedName) {
     return `${attr.name.namespace.name}:${attr.name.name.name}`
   }
-  return ""
+  return ''
 }
 
 /**
@@ -148,8 +149,8 @@ function applySortFix(
   const parent = attrs[0].parent
   if (
     parent !== undefined &&
-    parent.type === "JSXOpeningElement" &&
-    parent.attributes.some((attr) => attr.type === "JSXSpreadAttribute")
+    parent.type === AST_NODE_TYPES.JSXOpeningElement &&
+    parent.attributes.some((attr) => attr.type === AST_NODE_TYPES.JSXSpreadAttribute)
   ) {
     return null
   }
@@ -191,23 +192,23 @@ function applySortFix(
 }
 
 export default createRule({
-  name: "jsx-sort-props",
+  name: 'jsx-sort-props',
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
-      description: "JSX 属性应按字母序排列"
+      description: 'JSX 属性应按字母序排列'
     },
     messages: {
-      sortProps: "属性应按字母序排列"
+      sortProps: '属性应按字母序排列'
     },
-    fixable: "code",
+    fixable: 'code',
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
-          noSortAlphabetically: { type: "boolean", default: false },
-          ignoreCase: { type: "boolean", default: true },
-          reservedFirst: { type: "boolean", default: false }
+          noSortAlphabetically: { type: 'boolean', default: false },
+          ignoreCase: { type: 'boolean', default: true },
+          reservedFirst: { type: 'boolean', default: false }
         },
         additionalProperties: false
       }
@@ -227,7 +228,7 @@ export default createRule({
 
         // 仅检查 JSXAttribute，跳过 JSXSpreadAttribute
         const attrs = node.attributes.filter(
-          (attr): attr is TSESTree.JSXAttribute => attr.type === "JSXAttribute"
+          (attr): attr is TSESTree.JSXAttribute => attr.type === AST_NODE_TYPES.JSXAttribute
         )
         if (attrs.length < 2) return
 
@@ -236,7 +237,7 @@ export default createRule({
 
         context.report({
           node: attrs[unsortedIndex],
-          messageId: "sortProps",
+          messageId: 'sortProps',
           fix(fixer) {
             return applySortFix(attrs, fixer, context.sourceCode.text, config)
           }

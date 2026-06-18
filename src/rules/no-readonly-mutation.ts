@@ -15,11 +15,12 @@
  * 因此对 shallowReadonly 嵌套属性的修改不会失败，不应报告。
  */
 
-import { createRule, createVitarxContext } from "../utils/index.js"
-import type { TSESTree } from "@typescript-eslint/utils"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { AST_NODE_TYPES } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext } from '../utils/index.js'
 
 /** 只读代理 API 名称 */
-const READONLY_APIS: readonly string[] = ["readonly", "shallowReadonly"]
+const READONLY_APIS: readonly string[] = ['readonly', 'shallowReadonly']
 
 /** 只读修改检测信息 */
 interface ReadonlyMutationInfo {
@@ -30,14 +31,14 @@ interface ReadonlyMutationInfo {
 }
 
 export default createRule({
-  name: "no-readonly-mutation",
+  name: 'no-readonly-mutation',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止修改 readonly/shallowReadonly 代理的属性"
+      description: '禁止修改 readonly/shallowReadonly 代理的属性'
     },
     messages: {
-      noReadonlyMutation: "不能修改 {{api}} 创建的只读对象的属性"
+      noReadonlyMutation: '不能修改 {{api}} 创建的只读对象的属性'
     },
     schema: []
   },
@@ -57,17 +58,17 @@ export default createRule({
      * @returns 只读修改信息，不匹配返回 undefined
      */
     function getReadonlyMutationInfo(node: TSESTree.Node): ReadonlyMutationInfo | undefined {
-      if (node.type !== "MemberExpression") return undefined
+      if (node.type !== AST_NODE_TYPES.MemberExpression) return undefined
 
       // 遍历 MemberExpression 链找到根对象 Identifier，同时统计深度
       let depth = 0
       let current: TSESTree.Node = node
-      while (current.type === "MemberExpression") {
+      while (current.type === AST_NODE_TYPES.MemberExpression) {
         depth++
         current = current.object
       }
 
-      if (current.type !== "Identifier") return undefined
+      if (current.type !== AST_NODE_TYPES.Identifier) return undefined
 
       const apiName = vitarxContext.getVariableApiName(current)
       if (apiName && READONLY_APIS.includes(apiName)) {
@@ -87,7 +88,7 @@ export default createRule({
      * @returns 是否应当报告
      */
     function shouldReportReadonlyMutation(info: ReadonlyMutationInfo): boolean {
-      if (info.apiName === "readonly") return true
+      if (info.apiName === 'readonly') return true
       // shallowReadonly 仅根级属性只读，嵌套属性可变
       return info.depth === 1
     }
@@ -98,7 +99,7 @@ export default createRule({
         if (info && shouldReportReadonlyMutation(info)) {
           context.report({
             node,
-            messageId: "noReadonlyMutation",
+            messageId: 'noReadonlyMutation',
             data: { api: info.apiName }
           })
         }
@@ -108,7 +109,7 @@ export default createRule({
         if (info && shouldReportReadonlyMutation(info)) {
           context.report({
             node,
-            messageId: "noReadonlyMutation",
+            messageId: 'noReadonlyMutation',
             data: { api: info.apiName }
           })
         }

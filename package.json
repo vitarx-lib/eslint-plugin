@@ -31,22 +31,24 @@
     "README.md"
   ],
   "peerDependencies": {
-    "eslint": "^8.57.0 || ^9.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
     "vitarx": "^4.0.0"
   },
   "dependencies": {
     "@typescript-eslint/utils": "^8.0.0"
   },
   "devDependencies": {
-    "change-push": "^1.0.0",
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
     "@commitlint/types": "^21.0.1",
+    "@eslint/core": "^1.2.1",
     "@types/node": "^25.9.3",
     "@typescript-eslint/parser": "^8.0.0",
     "@typescript-eslint/rule-tester": "^8.0.0",
-    "eslint": "^9.0.0",
+    "change-push": "^1.0.0",
+    "eslint": "^10.5.0",
     "husky": "^9.1.7",
+    "prettier": "^3.8.4",
     "rimraf": "^6.1.3",
     "typescript": "^6.0.3",
     "vitarx": "^4.0.0",

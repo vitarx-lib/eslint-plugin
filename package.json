@@ -18,12 +18,14 @@
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "prettier --check ./ && vitest run && rimraf dist && tsc -p tsconfig.build.json && node scripts/sync-version.mjs",
+    "build": "pnpm format:check && pnpm lint && vitest run && rimraf dist && tsc -p tsconfig.build.json && node scripts/sync-version.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "release": "npx change-push",
     "format": "prettier --write ./",
-    "format:check": "prettier --check ./"
+    "format:check": "prettier --check ./",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "files": [
     "dist",
@@ -51,6 +53,7 @@
     "prettier": "^3.8.4",
     "rimraf": "^6.1.3",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1",
     "vitarx": "^4.0.0",
     "vitest": "^2.0.0"
   }

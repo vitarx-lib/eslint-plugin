@@ -20,5 +20,6 @@
     "jsx": "preserve",
     "types": ["node"]
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -97,18 +97,19 @@ export default [
 以下是生产项目推荐的完整配置，结合 `typescript-eslint` + `eslint-plugin-vitarx`，覆盖类型检查、vitarx 框架规则和通用 JSX 规范：
 
 ```js
-// eslint.config.js
-import tseslint from "typescript-eslint"
-import vitarx from "eslint-plugin-vitarx"
+// eslint.config.{js,ts}
+import { defineConfig } from 'eslint/config'
+import tseslint from 'typescript-eslint'
+import eslintPluginVitarx from 'eslint-plugin-vitarx'
 
-export default tseslint.config(
-  // 1. TypeScript 推荐规则
+export default defineConfig(
+  // 忽略 node_modules 和 dist 目录
+  { ignores: ['**/node_modules/**', '**/dist/**'] },
+  // TypeScript 配置：推荐规则
   ...tseslint.configs.recommended,
-
-  // 2. vitarx 推荐规则（vitarx 专属 + 通用 JSX）
-  vitarx.configs.recommended,
-
-  // 3. 全局配置：JSX + TypeScript 解析器
+  // 基础配置：推荐规则
+  eslintPluginVitarx.configs.recommended,
+  // 全局配置：JSX + TypeScript 解析器
   {
     languageOptions: {
       parserOptions: {
@@ -116,10 +117,9 @@ export default tseslint.config(
       }
     }
   },
-
-  // 4. 源码目录：启用类型感知规则（可选，需要 tsconfig.json）
+  // 启用类型感知规则（可选，需要 tsconfig.json）
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ['src/**/*.{ts,tsx}'],
     extends: [...tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
@@ -128,21 +128,21 @@ export default tseslint.config(
       }
     }
   },
-
-  // 5. 测试目录：放宽部分规则
+  // Prettier 已处理这些格式化规则，关闭以避免冲突（可选）
   {
-    files: ["tests/**/*.{ts,tsx}"],
     rules: {
-      "@typescript-eslint/no-explicit-any": "off",
-      "vitarx/no-computed-side-effect": "off"
-    }
-  },
-
-  // 6. 配置文件：放宽规则
-  {
-    files: ["*.config.{js,ts}", "scripts/**/*.mjs"],
-    rules: {
-      "vitarx/no-reactive-destructure": "off"
+      "vitarx/jsx-indent": "off",
+      "vitarx/jsx-indent-props": "off",
+      "vitarx/jsx-closing-bracket-location": "off",
+      "vitarx/jsx-closing-tag-location": "off",
+      "vitarx/jsx-first-prop-new-line": "off",
+      "vitarx/jsx-max-props-per-line": "off",
+      "vitarx/jsx-one-expression-per-line": "off",
+      "vitarx/jsx-tag-spacing": "off",
+      "vitarx/jsx-curly-brace-presence": "off",
+      "vitarx/jsx-boolean-value": "off",
+      "vitarx/jsx-self-closing-comp": "off",
+      "vitarx/jsx-props-no-multi-spaces": "off"
     }
   }
 )

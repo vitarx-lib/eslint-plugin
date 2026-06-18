@@ -2,10 +2,10 @@
  * no-reactive-reassign 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-reactive-reassign.js"
+import rule from '../../src/rules/no-reactive-reassign.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-reactive-reassign", rule, {
+createRuleTester().run('no-reactive-reassign', rule, {
   valid: [
     // 修改属性是合法的
     {
@@ -79,7 +79,7 @@ createRuleTester().run("no-reactive-reassign", rule, {
         let state = reactive({ name: '张三' })
         state = { name: '李四' }
       `,
-      errors: [{ messageId: "noReassign", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noReassign', data: { api: 'reactive' } }]
     },
     // 对 shallowReactive 变量整体赋值
     {
@@ -88,7 +88,7 @@ createRuleTester().run("no-reactive-reassign", rule, {
         let state = shallowReactive({ name: '张三' })
         state = { name: '李四' }
       `,
-      errors: [{ messageId: "noReassign", data: { api: "shallowReactive" } }]
+      errors: [{ messageId: 'noReassign', data: { api: 'shallowReactive' } }]
     },
     // 命名空间导入 + 整体赋值
     {
@@ -97,7 +97,7 @@ createRuleTester().run("no-reactive-reassign", rule, {
         let state = vx.reactive({ name: '张三' })
         state = { name: '李四' }
       `,
-      errors: [{ messageId: "noReassign", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noReassign', data: { api: 'reactive' } }]
     },
     // 赋值为另一个 reactive 对象也会丢失原代理
     {
@@ -106,7 +106,7 @@ createRuleTester().run("no-reactive-reassign", rule, {
         let state = reactive({ name: '张三' })
         state = reactive({ name: '李四' })
       `,
-      errors: [{ messageId: "noReassign", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noReassign', data: { api: 'reactive' } }]
     },
     // 别名导入 + 整体赋值
     {
@@ -115,7 +115,7 @@ createRuleTester().run("no-reactive-reassign", rule, {
         let s = r({})
         s = {}
       `,
-      errors: [{ messageId: "noReassign", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noReassign', data: { api: 'reactive' } }]
     }
   ]
 })

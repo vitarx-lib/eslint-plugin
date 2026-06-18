@@ -7,7 +7,7 @@
  * - 不包含任何具体规则逻辑
  */
 
-import { ESLintUtils } from "@typescript-eslint/utils"
+import { ESLintUtils } from '@typescript-eslint/utils'
 
 /**
  * 创建 ESLint 规则的工厂函数。

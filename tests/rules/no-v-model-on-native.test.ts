@@ -2,12 +2,12 @@
  * no-v-model-on-native 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-v-model-on-native.js"
+import rule from '../../src/rules/no-v-model-on-native.js'
+import { createRuleTester } from '../test-utils.js'
 
 const ruleTester = createRuleTester()
 
-ruleTester.run("no-v-model-on-native", rule, {
+ruleTester.run('no-v-model-on-native', rule, {
   valid: [
     // 在自定义组件上使用 v-model
     {
@@ -56,7 +56,7 @@ ruleTester.run("no-v-model-on-native", rule, {
         const text = ref('')
         const el = <input v-model={text} />
       `,
-      errors: [{ messageId: "noVModelOnNative" }]
+      errors: [{ messageId: 'noVModelOnNative' }]
     },
     // 在 div 原生元素上使用 v-model
     {
@@ -65,7 +65,7 @@ ruleTester.run("no-v-model-on-native", rule, {
         const text = ref('')
         const el = <div v-model={text} />
       `,
-      errors: [{ messageId: "noVModelOnNative" }]
+      errors: [{ messageId: 'noVModelOnNative' }]
     },
     // 在原生元素上混合其他属性使用 v-model
     {
@@ -74,7 +74,7 @@ ruleTester.run("no-v-model-on-native", rule, {
         const text = ref('')
         const el = <input type="text" v-model={text} placeholder="input" />
       `,
-      errors: [{ messageId: "noVModelOnNative" }]
+      errors: [{ messageId: 'noVModelOnNative' }]
     },
     // 在 textarea 上使用 v-model
     {
@@ -83,7 +83,7 @@ ruleTester.run("no-v-model-on-native", rule, {
         const text = ref('')
         const el = <textarea v-model={text} />
       `,
-      errors: [{ messageId: "noVModelOnNative" }]
+      errors: [{ messageId: 'noVModelOnNative' }]
     }
   ]
 })

@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-async-hook-call.js"
+import rule from '../../src/rules/no-async-hook-call.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-async-hook-call", rule, {
+createRuleTester().run('no-async-hook-call', rule, {
   valid: [
     // 同步函数中调用组合式 Hook
     `import { useApp } from 'vitarx'
@@ -56,7 +56,7 @@ function App() {
 async function loadData() {
   const app = useApp()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // async 箭头函数中调用组合式 Hook
     {
@@ -64,7 +64,7 @@ async function loadData() {
 const loadData = async () => {
   const id = useId()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // async 函数表达式中调用组合式 Hook
     {
@@ -72,7 +72,7 @@ const loadData = async () => {
 const loadData = async function () {
   const r = useRef(null)
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // 嵌套 async 函数中调用组合式 Hook
     {
@@ -83,7 +83,7 @@ async function outer() {
   }
   await inner()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // 命名空间导入在 async 函数中调用
     {
@@ -91,7 +91,7 @@ async function outer() {
 async function loadData() {
   const app = vx.useApp()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // 同步函数定义在 async 函数内部，调用组合式 Hook
     {
@@ -102,7 +102,7 @@ async function loadData() {
   }
   helper()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // 别名导入在 async 函数中调用
     {
@@ -110,7 +110,7 @@ async function loadData() {
 async function f() {
   ua()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // async 边界回调：setTimeout 回调中调用组合式 Hook
     {
@@ -120,7 +120,7 @@ async function f() {
     useApp()
   })
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // useModel 在 async 函数中调用
     {
@@ -128,7 +128,7 @@ async function f() {
 async function f() {
   useModel()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     },
     // useChildren 在 async 函数中调用
     {
@@ -136,7 +136,7 @@ async function f() {
 async function f() {
   useChildren()
 }`,
-      errors: [{ messageId: "asyncHookCall" }]
+      errors: [{ messageId: 'asyncHookCall' }]
     }
   ]
 })

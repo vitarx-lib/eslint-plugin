@@ -10,12 +10,12 @@
  * 每行属性过多会降低代码可读性，限制每行属性数量有助于保持代码整洁。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import type { RuleContext } from "@typescript-eslint/utils/ts-eslint"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import type { RuleContext } from '@typescript-eslint/utils/ts-eslint'
+import { createRule } from '../utils/index.js'
 
 /** 检查时机 */
-type WhenOption = "always" | "multiline"
+type WhenOption = 'always' | 'multiline'
 
 /** 规则选项 */
 export interface RuleOptions {
@@ -24,7 +24,7 @@ export interface RuleOptions {
 }
 
 /** 规则消息 ID */
-type MessageIds = "maxPropsPerLine"
+type MessageIds = 'maxPropsPerLine'
 
 /** JSX 属性节点联合类型 */
 type JSXAttr = TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute
@@ -39,7 +39,7 @@ type JSXAttr = TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute
  * @returns 是否应检查
  */
 function shouldCheck(node: TSESTree.JSXOpeningElement, when: WhenOption): boolean {
-  if (when === "always") return true
+  if (when === 'always') return true
   // multiline：仅当开始标签跨多行时检查
   return node.loc.start.line !== node.loc.end.line
 }
@@ -85,36 +85,36 @@ function checkMaxProps(
     if (attrs.length <= maximum) continue
     context.report({
       node: attrs[0],
-      messageId: "maxPropsPerLine",
+      messageId: 'maxPropsPerLine',
       data: { max: String(maximum), count: String(attrs.length) }
     })
   }
 }
 
 export default createRule<readonly [RuleOptions], MessageIds>({
-  name: "jsx-max-props-per-line",
+  name: 'jsx-max-props-per-line',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "限制 JSX 每行最大属性数量"
+      description: '限制 JSX 每行最大属性数量'
     },
-    defaultOptions: [{ maximum: 1, when: "multiline" }],
+    defaultOptions: [{ maximum: 1, when: 'multiline' }],
     messages: {
-      maxPropsPerLine: "每行最多 {{max}} 个属性，但当前行有 {{count}} 个"
+      maxPropsPerLine: '每行最多 {{max}} 个属性，但当前行有 {{count}} 个'
     },
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
-          maximum: { type: "number", minimum: 1, default: 1 },
-          when: { type: "string", enum: ["always", "multiline"], default: "multiline" }
+          maximum: { type: 'number', minimum: 1, default: 1 },
+          when: { type: 'string', enum: ['always', 'multiline'], default: 'multiline' }
         },
         additionalProperties: false
       }
     ]
   },
   create(context) {
-    const [{ maximum = 1, when = "multiline" }] = context.options
+    const [{ maximum = 1, when = 'multiline' }] = context.options
 
     return {
       /**

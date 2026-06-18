@@ -2,10 +2,10 @@
  * jsx-closing-tag-location 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/jsx-closing-tag-location.js"
+import rule from '../../src/rules/jsx-closing-tag-location.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("jsx-closing-tag-location", rule, {
+createRuleTester().run('jsx-closing-tag-location', rule, {
   valid: [
     // 单行元素
     {
@@ -85,7 +85,7 @@ const el = (
   </Comp>
 )
       `,
-      errors: [{ messageId: "closingTagLocation" }]
+      errors: [{ messageId: 'closingTagLocation' }]
     },
     // 闭合标签缩进过少
     {
@@ -103,7 +103,7 @@ const el = (
     </Comp>
 )
       `,
-      errors: [{ messageId: "closingTagLocation" }]
+      errors: [{ messageId: 'closingTagLocation' }]
     },
     // 顶层无缩进的情况
     {
@@ -117,7 +117,7 @@ const el = (
   content
 </div>
       `,
-      errors: [{ messageId: "closingTagLocation" }]
+      errors: [{ messageId: 'closingTagLocation' }]
     },
     // 嵌套元素中闭合标签不对齐
     {
@@ -135,7 +135,7 @@ const el = (
   </div>
 )
       `,
-      errors: [{ messageId: "closingTagLocation" }]
+      errors: [{ messageId: 'closingTagLocation' }]
     }
   ]
 })

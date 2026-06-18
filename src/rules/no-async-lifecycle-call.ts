@@ -7,13 +7,13 @@
  * - 不关心回调函数本身是否为 async（如 onMounted(async () => {}) 是合法的）
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
+import type { TSESTree } from '@typescript-eslint/utils'
 import {
   createRule,
   createVitarxContext,
-  VITARX_LIFECYCLE_HOOKS,
-  findAsyncApiCall
-} from "../utils/index.js"
+  findAsyncApiCall,
+  VITARX_LIFECYCLE_HOOKS
+} from '../utils/index.js'
 
 /**
  * 创建生命周期钩子 async 调用检测规则。
@@ -21,15 +21,15 @@ import {
  * 生命周期钩子必须在组件函数体的同步执行阶段调用，
  * 在 async 函数中调用会导致钩子无法正确注册到当前组件实例。
  */
-export default createRule<[], "asyncLifecycleCall">({
-  name: "no-async-lifecycle-call",
+export default createRule<[], 'asyncLifecycleCall'>({
+  name: 'no-async-lifecycle-call',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止在 async 函数中调用生命周期钩子"
+      description: '禁止在 async 函数中调用生命周期钩子'
     },
     messages: {
-      asyncLifecycleCall: "{{hook}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用"
+      asyncLifecycleCall: '{{hook}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用'
     },
     schema: []
   },
@@ -46,7 +46,7 @@ export default createRule<[], "asyncLifecycleCall">({
         if (hookName !== undefined) {
           context.report({
             node,
-            messageId: "asyncLifecycleCall",
+            messageId: 'asyncLifecycleCall',
             data: { hook: hookName }
           })
         }

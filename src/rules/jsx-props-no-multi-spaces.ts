@@ -11,22 +11,22 @@
  * 统一为单个空格可保持代码风格一致。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 多个连续空格/制表符的正则（仅匹配空格和制表符，不匹配换行，避免误报多行属性） */
 const MULTI_SPACES_PATTERN = /^[ \t]{2,}$/
 
 export default createRule({
-  name: "jsx-props-no-multi-spaces",
+  name: 'jsx-props-no-multi-spaces',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "禁止 JSX 属性间有多余空格"
+      description: '禁止 JSX 属性间有多余空格'
     },
-    fixable: "code",
+    fixable: 'code',
     messages: {
-      noMultiSpaces: "属性之间不应有多余空格"
+      noMultiSpaces: '属性之间不应有多余空格'
     },
     schema: []
   },
@@ -44,9 +44,9 @@ export default createRule({
 
       context.report({
         node: reportNode,
-        messageId: "noMultiSpaces",
+        messageId: 'noMultiSpaces',
         fix(fixer) {
-          return fixer.replaceTextRange([startPos, endPos], " ")
+          return fixer.replaceTextRange([startPos, endPos], ' ')
         }
       })
     }

@@ -7,13 +7,13 @@
  * - 不关心回调函数本身是否为 async
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
+import type { TSESTree } from '@typescript-eslint/utils'
 import {
   createRule,
   createVitarxContext,
-  VITARX_COMPOSITION_HOOKS,
-  findAsyncApiCall
-} from "../utils/index.js"
+  findAsyncApiCall,
+  VITARX_COMPOSITION_HOOKS
+} from '../utils/index.js'
 
 /**
  * 创建组合式 Hook async 调用检测规则。
@@ -21,15 +21,15 @@ import {
  * 组合式 Hook 依赖当前组件实例上下文，只能在组件函数体的同步执行阶段调用，
  * 在 async 函数中调用会无法获取正确的组件实例。
  */
-export default createRule<[], "asyncHookCall">({
-  name: "no-async-hook-call",
+export default createRule<[], 'asyncHookCall'>({
+  name: 'no-async-hook-call',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止在 async 函数中调用组合式 Hook"
+      description: '禁止在 async 函数中调用组合式 Hook'
     },
     messages: {
-      asyncHookCall: "{{hook}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用"
+      asyncHookCall: '{{hook}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用'
     },
     schema: []
   },
@@ -46,7 +46,7 @@ export default createRule<[], "asyncHookCall">({
         if (hookName !== undefined) {
           context.report({
             node,
-            messageId: "asyncHookCall",
+            messageId: 'asyncHookCall',
             data: { hook: hookName }
           })
         }

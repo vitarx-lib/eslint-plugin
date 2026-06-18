@@ -2,10 +2,10 @@
  * jsx-indent 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/jsx-indent.js"
+import rule from '../../src/rules/jsx-indent.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("jsx-indent", rule, {
+createRuleTester().run('jsx-indent', rule, {
   valid: [
     // 正确的 2 空格缩进
     {
@@ -106,7 +106,7 @@ const el = <div></div>
   <span>text2</span>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 缩进过少
     {
@@ -120,7 +120,7 @@ const el = <div></div>
   <span>text</span>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 4 空格配置但使用 2 空格
     {
@@ -135,7 +135,7 @@ const el = <div></div>
 </div>
       `,
       options: [4],
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 嵌套元素缩进错误
     {
@@ -153,7 +153,7 @@ const el = <div></div>
   </span>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 文本内容缩进错误
     {
@@ -167,7 +167,7 @@ const el = <div></div>
   hello world
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // Fragment 中子元素缩进错误
     {
@@ -181,7 +181,7 @@ const el = <div></div>
   <div>text</div>
 </>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // JSXExpressionContainer 子元素缩进错误
     {
@@ -195,7 +195,7 @@ const el = <div></div>
   {expression}
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // JSXFragment 子元素缩进错误
     {
@@ -211,7 +211,7 @@ const el = <div></div>
     </>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 同一父元素下多个子元素部分缩进错误
     {
@@ -229,7 +229,7 @@ const el = <div></div>
   <span>c</span>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 同一父元素下多个子元素全部缩进错误
     {
@@ -245,7 +245,7 @@ const el = <div></div>
   <span>b</span>
 </div>
       `,
-      errors: [{ messageId: "wrongIndent" }, { messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }, { messageId: 'wrongIndent' }]
     }
   ]
 })

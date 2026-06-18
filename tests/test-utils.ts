@@ -7,8 +7,8 @@
  * - 统一 TypeScript + JSX 解析配置
  */
 
-import { describe, it, afterAll } from "vitest"
-import { RuleTester } from "@typescript-eslint/rule-tester"
+import { RuleTester } from '@typescript-eslint/rule-tester'
+import { afterAll, describe, it } from 'vitest'
 
 // 配置 RuleTester 使用 vitest 作为测试框架
 RuleTester.afterAll = afterAll
@@ -31,7 +31,7 @@ export function createRuleTester(): RuleTester {
     languageOptions: {
       parserOptions: {
         ecmaFeatures: { jsx: true },
-        sourceType: "module"
+        sourceType: 'module'
       }
     }
   })

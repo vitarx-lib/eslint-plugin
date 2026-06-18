@@ -11,15 +11,15 @@
  * 避免标签名与属性混在同一行导致可读性下降。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import type { RuleContext } from "@typescript-eslint/utils/ts-eslint"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import type { RuleContext } from '@typescript-eslint/utils/ts-eslint'
+import { createRule } from '../utils/index.js'
 
 /** 换行策略 */
-type NewLineOption = "always" | "never" | "multiline" | "multiline-multiprop"
+type NewLineOption = 'always' | 'never' | 'multiline' | 'multiline-multiprop'
 
 /** 规则消息 ID */
-type MessageIds = "firstPropNewLine"
+type MessageIds = 'firstPropNewLine'
 
 /** 规则选项（字符串枚举，默认 multiline-multiprop） */
 export type RuleOptions = NewLineOption
@@ -35,10 +35,10 @@ function getLineLeadingWhitespace(
   context: RuleContext<MessageIds, readonly [RuleOptions]>,
   line: number
 ): string {
-  const lines = context.sourceCode.text.split("\n")
-  const lineText = lines[line - 1] ?? ""
+  const lines = context.sourceCode.text.split('\n')
+  const lineText = lines[line - 1] ?? ''
   const match = lineText.match(/^[ \t]*/)
-  return match ? match[0] : ""
+  return match ? match[0] : ''
 }
 
 /**
@@ -73,7 +73,7 @@ function getFirstPropIndent(
     }
   }
   const tagIndent = getLineLeadingWhitespace(context, node.loc.start.line)
-  return tagIndent + "  "
+  return tagIndent + '  '
 }
 
 /**
@@ -90,13 +90,13 @@ function shouldReportNewLine(node: TSESTree.JSXOpeningElement, option: NewLineOp
   const firstAttrOnTagLine = firstAttrLine === tagNameLine
 
   switch (option) {
-    case "always":
+    case 'always':
       return firstAttrOnTagLine
-    case "never":
+    case 'never':
       return !firstAttrOnTagLine
-    case "multiline":
+    case 'multiline':
       return isOpeningMultiline(node) && firstAttrOnTagLine
-    case "multiline-multiprop":
+    case 'multiline-multiprop':
       return node.attributes.length >= 2 && isOpeningMultiline(node) && firstAttrOnTagLine
     default:
       return false
@@ -104,22 +104,22 @@ function shouldReportNewLine(node: TSESTree.JSXOpeningElement, option: NewLineOp
 }
 
 export default createRule<readonly [RuleOptions], MessageIds>({
-  name: "jsx-first-prop-new-line",
+  name: 'jsx-first-prop-new-line',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "多行属性时第一个属性应换行"
+      description: '多行属性时第一个属性应换行'
     },
-    fixable: "code",
-    defaultOptions: ["multiline-multiprop"],
+    fixable: 'code',
+    defaultOptions: ['multiline-multiprop'],
     messages: {
-      firstPropNewLine: "多行属性时第一个属性应换行"
+      firstPropNewLine: '多行属性时第一个属性应换行'
     },
     schema: [
       {
-        type: "string",
-        enum: ["always", "never", "multiline", "multiline-multiprop"],
-        default: "multiline-multiprop"
+        type: 'string',
+        enum: ['always', 'never', 'multiline', 'multiline-multiprop'],
+        default: 'multiline-multiprop'
       }
     ]
   },
@@ -142,15 +142,15 @@ export default createRule<readonly [RuleOptions], MessageIds>({
 
         context.report({
           node,
-          messageId: "firstPropNewLine",
+          messageId: 'firstPropNewLine',
           fix: (fixer) => {
             if (firstAttrOnTagLine) {
               // 第一个属性在标签行：插入换行 + 缩进
               const indent = getFirstPropIndent(context, node)
-              return fixer.replaceTextRange([nameEnd, firstAttrStart], "\n" + indent)
+              return fixer.replaceTextRange([nameEnd, firstAttrStart], '\n' + indent)
             }
             // 第一个属性已换行（never 模式）：合并到标签行
-            return fixer.replaceTextRange([nameEnd, firstAttrStart], " ")
+            return fixer.replaceTextRange([nameEnd, firstAttrStart], ' ')
           }
         })
       }

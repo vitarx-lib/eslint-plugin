@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-watch-effect-async-callback.js"
+import rule from '../../src/rules/no-watch-effect-async-callback.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-watch-effect-async-callback", rule, {
+createRuleTester().run('no-watch-effect-async-callback', rule, {
   valid: [
     // watchEffect 同步回调
     `import { watchEffect } from 'vitarx'
@@ -62,37 +62,37 @@ createRuleTester().run("no-watch-effect-async-callback", rule, {
     {
       code: `import { watchEffect } from 'vitarx'
       watchEffect(async () => { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // watchEffect async 函数表达式
     {
       code: `import { watchEffect } from 'vitarx'
       watchEffect(async function () { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // watchPostEffect async 回调
     {
       code: `import { watchPostEffect } from 'vitarx'
       watchPostEffect(async () => { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // watchSyncEffect async 回调
     {
       code: `import { watchSyncEffect } from 'vitarx'
       watchSyncEffect(async () => { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // 命名空间导入的 async 回调
     {
       code: `import * as vx from 'vitarx'
       vx.watchEffect(async () => { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // 别名导入的 async 回调
     {
       code: `import { watchEffect as we } from 'vitarx'
       we(async () => { await fetch() })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // 带 onCleanup 参数的 async 回调
     {
@@ -101,13 +101,13 @@ createRuleTester().run("no-watch-effect-async-callback", rule, {
         const data = await fetch()
         onCleanup(() => {})
       })`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     },
     // 别名导入的空 async 回调
     {
       code: `import { watchEffect as we } from 'vitarx'
       we(async () => {})`,
-      errors: [{ messageId: "asyncCallback" }]
+      errors: [{ messageId: 'asyncCallback' }]
     }
   ]
 })

@@ -2,10 +2,10 @@
  * jsx-closing-bracket-location 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/jsx-closing-bracket-location.js"
+import rule from '../../src/rules/jsx-closing-bracket-location.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("jsx-closing-bracket-location", rule, {
+createRuleTester().run('jsx-closing-bracket-location', rule, {
   valid: [
     // 单行标签（非自闭合）
     {
@@ -63,7 +63,7 @@ const el = (
   />
 )
       `,
-      options: ["line-aligned"]
+      options: ['line-aligned']
     },
     // 使用对象选项 { location: "line-aligned" }
     {
@@ -75,7 +75,7 @@ const el = (
   />
 )
       `,
-      options: [{ location: "line-aligned" }]
+      options: [{ location: 'line-aligned' }]
     },
     // tag-aligned：闭合括号与开始标签 < 对齐（新行）
     {
@@ -89,7 +89,7 @@ const el = (
   </Comp>
 )
       `,
-      options: ["tag-aligned"]
+      options: ['tag-aligned']
     },
     // tag-aligned 自闭合标签
     {
@@ -101,7 +101,7 @@ const el = (
   />
 )
       `,
-      options: ["tag-aligned"]
+      options: ['tag-aligned']
     },
     // after-props：闭合括号紧跟最后一个属性
     {
@@ -112,7 +112,7 @@ const el = (
     prop2={2} />
 )
       `,
-      options: ["after-props"]
+      options: ['after-props']
     },
     // props-aligned：闭合括号与第一个属性对齐（在新行）
     {
@@ -124,7 +124,7 @@ const el = (
     />
 )
       `,
-      options: ["props-aligned"]
+      options: ['props-aligned']
     },
     // props-aligned 对象形式：闭合括号与第一个属性对齐
     {
@@ -136,7 +136,7 @@ const el = (
     />
 )
       `,
-      options: [{ location: "props-aligned" }]
+      options: [{ location: 'props-aligned' }]
     },
     // props-aligned 非自闭合标签：闭合括号与第一个属性对齐
     {
@@ -150,7 +150,7 @@ const el = (
   </Comp>
 )
       `,
-      options: ["props-aligned"]
+      options: ['props-aligned']
     }
   ],
   invalid: [
@@ -176,7 +176,7 @@ const el = (
   </Comp>
 )
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // 闭合括号在属性行（应换行）
     {
@@ -199,7 +199,7 @@ const el = (
   </Comp>
 )
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // 自闭合标签闭合括号缩进不对
     {
@@ -219,7 +219,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // 自闭合标签闭合括号在属性行
     {
@@ -238,7 +238,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // 顶层无缩进的情况
     {
@@ -258,7 +258,7 @@ const el = (
   content
 </Comp>
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // tag-aligned：闭合括号在属性行（应换行与 < 对齐）
     {
@@ -281,8 +281,8 @@ const el = (
   </Comp>
 )
       `,
-      options: ["tag-aligned"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['tag-aligned'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // tag-aligned：闭合括号缩进与 < 不一致
     {
@@ -306,8 +306,8 @@ const el = (
   </Comp>
 )
       `,
-      options: ["tag-aligned"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['tag-aligned'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // 含注释时不提供 fix（避免删除注释）
     {
@@ -321,7 +321,7 @@ const el = (
   </Comp>
 )
       `,
-      errors: [{ messageId: "closingBracketLocation" }]
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // props-aligned：闭合括号不在 props 对齐位置（缩进过少）
     {
@@ -341,8 +341,8 @@ const el = (
     />
 )
       `,
-      options: ["props-aligned"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['props-aligned'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // props-aligned：闭合括号在属性行（应换行与第一个属性对齐）
     {
@@ -361,8 +361,8 @@ const el = (
     />
 )
       `,
-      options: ["props-aligned"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['props-aligned'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // props-aligned：闭合括号缩进过多
     {
@@ -382,8 +382,8 @@ const el = (
     />
 )
       `,
-      options: ["props-aligned"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['props-aligned'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // after-props：闭合括号在新行而非紧跟最后一个属性
     {
@@ -402,8 +402,8 @@ const el = (
     bar={2} />
 )
       `,
-      options: ["after-props"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['after-props'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     },
     // after-props：闭合括号缩进过多（应紧跟最后一个属性）
     {
@@ -422,8 +422,8 @@ const el = (
     bar={2} />
 )
       `,
-      options: ["after-props"],
-      errors: [{ messageId: "closingBracketLocation" }]
+      options: ['after-props'],
+      errors: [{ messageId: 'closingBracketLocation' }]
     }
   ]
 })

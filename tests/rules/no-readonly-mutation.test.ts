@@ -2,10 +2,10 @@
  * no-readonly-mutation 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-readonly-mutation.js"
+import rule from '../../src/rules/no-readonly-mutation.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-readonly-mutation", rule, {
+createRuleTester().run('no-readonly-mutation', rule, {
   valid: [
     // 仅访问不修改
     {
@@ -103,7 +103,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = readonly({ name: '张三' })
         state.name = '李四'
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     },
     // 修改 shallowReadonly 对象的属性
     {
@@ -112,7 +112,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = shallowReadonly({ name: '张三' })
         state.name = '李四'
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "shallowReadonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'shallowReadonly' } }]
     },
     // 更新 shallowReadonly 对象的根级属性（根级只读，应报错）
     {
@@ -121,7 +121,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = shallowReadonly({ count: 0 })
         state.count++
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "shallowReadonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'shallowReadonly' } }]
     },
     // 更新 readonly 对象的属性
     {
@@ -130,7 +130,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = readonly({ count: 0 })
         state.count++
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     },
     // 命名空间导入 + 修改属性
     {
@@ -139,7 +139,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = vx.readonly({ name: '张三' })
         state.name = '李四'
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     },
     // 更新表达式的 -- 形式
     {
@@ -148,7 +148,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = readonly({ count: 0 })
         state.count--
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     },
     // 修改 readonly 对象的嵌套属性
     {
@@ -157,7 +157,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = readonly({ nested: { name: '' } })
         state.nested.name = 'val'
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     },
     // 修改 readonly 对象的多层嵌套属性
     {
@@ -166,7 +166,7 @@ createRuleTester().run("no-readonly-mutation", rule, {
         const state = readonly({ a: { b: { c: 0 } } })
         state.a.b.c = 1
       `,
-      errors: [{ messageId: "noReadonlyMutation", data: { api: "readonly" } }]
+      errors: [{ messageId: 'noReadonlyMutation', data: { api: 'readonly' } }]
     }
   ]
 })

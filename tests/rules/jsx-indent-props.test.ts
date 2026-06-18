@@ -2,10 +2,10 @@
  * jsx-indent-props 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/jsx-indent-props.js"
+import rule from '../../src/rules/jsx-indent-props.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("jsx-indent-props", rule, {
+createRuleTester().run('jsx-indent-props', rule, {
   valid: [
     // 单行属性
     {
@@ -91,7 +91,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 属性缩进过少
     {
@@ -111,7 +111,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 4 空格配置但使用 2 空格
     {
@@ -132,7 +132,7 @@ const el = (
 )
       `,
       options: [4],
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 第一个属性与开始标签同行，后续属性缩进错误
     {
@@ -152,7 +152,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // 顶层无缩进
     {
@@ -168,7 +168,7 @@ const el = (
   prop2={2}
 />
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     },
     // spread 属性缩进错误
     {
@@ -188,7 +188,7 @@ const el = (
   />
 )
       `,
-      errors: [{ messageId: "wrongIndent" }]
+      errors: [{ messageId: 'wrongIndent' }]
     }
   ]
 })

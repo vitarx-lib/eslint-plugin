@@ -2,12 +2,12 @@
  * no-ref-value-in-jsx 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-ref-value-in-jsx.js"
+import rule from '../../src/rules/no-ref-value-in-jsx.js'
+import { createRuleTester } from '../test-utils.js'
 
 const ruleTester = createRuleTester()
 
-ruleTester.run("no-ref-value-in-jsx", rule, {
+ruleTester.run('no-ref-value-in-jsx', rule, {
   valid: [
     // ref 变量在 JSX 中直接使用，不使用 .value
     {
@@ -101,7 +101,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{count.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // shallowRef 变量在 JSX 表达式中使用 .value
     {
@@ -110,7 +110,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const state = shallowRef(0)
         const el = <div>{state.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // computed 变量在 JSX 表达式中使用 .value
     {
@@ -120,7 +120,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const double = computed(() => count.value * 2)
         const el = <div>{double.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // toRefs 解构变量在 JSX 表达式中使用 .value
     {
@@ -130,7 +130,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const { count } = toRefs(state)
         const el = <div>{count.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在 JSX 属性值表达式中
     {
@@ -139,7 +139,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div title={count.value} />
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在二元表达式中
     {
@@ -148,7 +148,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{count.value + 1}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在方法调用中
     {
@@ -157,7 +157,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{count.value.toString()}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 作为函数参数
     {
@@ -166,7 +166,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{fn(count.value)}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // 别名导入 + ref.value 在 JSX 中
     {
@@ -175,7 +175,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const c = r(0)
         const el = <div>{c.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在逻辑表达式中
     {
@@ -184,7 +184,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{count.value || 0}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在条件表达式中
     {
@@ -194,7 +194,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const cond = true
         const el = <div>{cond ? count.value : 0}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在一元表达式中
     {
@@ -203,7 +203,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{!count.value}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在模板字符串中
     {
@@ -212,7 +212,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{\`\${count.value}\`}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在数组表达式中
     {
@@ -221,7 +221,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const count = ref(0)
         const el = <div>{[count.value, 1]}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     },
     // ref.value 在计算属性访问中
     {
@@ -231,7 +231,7 @@ ruleTester.run("no-ref-value-in-jsx", rule, {
         const obj = { 0: 'a' }
         const el = <div>{obj[count.value]}</div>
       `,
-      errors: [{ messageId: "noValueInJsx" }]
+      errors: [{ messageId: 'noValueInJsx' }]
     }
   ]
 })

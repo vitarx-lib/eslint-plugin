@@ -8,12 +8,12 @@
  * 使用方式：node scripts/sync-version.mjs
  */
 
-import { readdir, readFile, writeFile } from "node:fs/promises"
-import { dirname, extname, join } from "node:path"
-import { fileURLToPath } from "node:url"
+import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const rootDir = join(__dirname, "..")
+const rootDir = join(__dirname, '..')
 
 /**
  * 读取 package.json 中的版本号。
@@ -25,11 +25,11 @@ const rootDir = join(__dirname, "..")
  * @throws 当 package.json 缺少 version 字段或类型不正确时抛出
  */
 async function readVersion() {
-  const pkgPath = join(rootDir, "package.json")
-  const pkgContent = await readFile(pkgPath, "utf-8")
+  const pkgPath = join(rootDir, 'package.json')
+  const pkgContent = await readFile(pkgPath, 'utf-8')
   const pkg = JSON.parse(pkgContent)
-  if (typeof pkg.version !== "string") {
-    throw new Error("package.json 缺少 version 字段或类型不正确")
+  if (typeof pkg.version !== 'string') {
+    throw new Error('package.json 缺少 version 字段或类型不正确')
   }
   return pkg.version
 }
@@ -68,10 +68,10 @@ async function collectFiles(dir, extensions) {
  * @returns 是否实际执行了替换
  */
 async function replaceVersionInFile(filePath, version) {
-  const content = await readFile(filePath, "utf-8")
-  if (!content.includes("__VERSION__")) return false
-  const updated = content.replaceAll("__VERSION__", version)
-  await writeFile(filePath, updated, "utf-8")
+  const content = await readFile(filePath, 'utf-8')
+  if (!content.includes('__VERSION__')) return false
+  const updated = content.replaceAll('__VERSION__', version)
+  await writeFile(filePath, updated, 'utf-8')
   return true
 }
 
@@ -80,8 +80,8 @@ async function replaceVersionInFile(filePath, version) {
  */
 async function main() {
   const version = await readVersion()
-  const distDir = join(rootDir, "dist")
-  const files = await collectFiles(distDir, [".js", ".d.ts"])
+  const distDir = join(rootDir, 'dist')
+  const files = await collectFiles(distDir, ['.js', '.d.ts'])
 
   let replacedCount = 0
   for (const file of files) {
@@ -95,6 +95,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[sync-version] 同步失败:", err)
+  console.error('[sync-version] 同步失败:', err)
   process.exit(1)
 })

@@ -2,10 +2,10 @@
  * no-shallow-ref-mutation 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-shallow-ref-mutation.js"
+import rule from '../../src/rules/no-shallow-ref-mutation.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-shallow-ref-mutation", rule, {
+createRuleTester().run('no-shallow-ref-mutation', rule, {
   valid: [
     // 替换整个 .value 是合法的
     {
@@ -80,7 +80,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ name: '张三' })
         state.value.name = '李四'
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 更新 shallowRef.value 的属性
     {
@@ -89,7 +89,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ count: 0 })
         state.value.count++
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 命名空间导入 + 修改属性
     {
@@ -98,7 +98,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = vx.shallowRef({ name: '张三' })
         state.value.name = '李四'
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 更新表达式的 -- 形式
     {
@@ -107,7 +107,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ count: 0 })
         state.value.count--
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 修改 shallowRef.value 的深层属性
     {
@@ -116,7 +116,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ a: { b: 0 } })
         state.value.a.b = val
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 修改 shallowRef.value 的多层嵌套属性
     {
@@ -125,7 +125,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ nested: { name: '' } })
         state.value.nested.name = 'x'
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 别名导入 + 修改属性
     {
@@ -134,7 +134,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const s = sr({})
         s.value.name = 'x'
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     },
     // 计算属性访问 .value 后修改属性
     {
@@ -143,7 +143,7 @@ createRuleTester().run("no-shallow-ref-mutation", rule, {
         const state = shallowRef({ name: '' })
         state["value"].name = 'x'
       `,
-      errors: [{ messageId: "noShallowRefMutation" }]
+      errors: [{ messageId: 'noShallowRefMutation' }]
     }
   ]
 })

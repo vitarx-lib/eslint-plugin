@@ -2,12 +2,12 @@
  * no-v-bind-and-spread 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-v-bind-and-spread.js"
+import rule from '../../src/rules/no-v-bind-and-spread.js'
+import { createRuleTester } from '../test-utils.js'
 
 const ruleTester = createRuleTester()
 
-ruleTester.run("no-v-bind-and-spread", rule, {
+ruleTester.run('no-v-bind-and-spread', rule, {
   valid: [
     // 只使用 v-bind
     {
@@ -67,7 +67,7 @@ ruleTester.run("no-v-bind-and-spread", rule, {
         const other = { class: 'b' }
         const el = <input v-bind={attrs} {...other} />
       `,
-      errors: [{ messageId: "noVBindAndSpread" }]
+      errors: [{ messageId: 'noVBindAndSpread' }]
     },
     // spread 在前，v-bind 在后
     {
@@ -76,7 +76,7 @@ ruleTester.run("no-v-bind-and-spread", rule, {
         const other = { class: 'b' }
         const el = <input {...other} v-bind={attrs} />
       `,
-      errors: [{ messageId: "noVBindAndSpread" }]
+      errors: [{ messageId: 'noVBindAndSpread' }]
     },
     // 组件上同时使用
     {
@@ -85,7 +85,7 @@ ruleTester.run("no-v-bind-and-spread", rule, {
         const other = { class: 'b' }
         const el = <MyComp v-bind={attrs} {...other} />
       `,
-      errors: [{ messageId: "noVBindAndSpread" }]
+      errors: [{ messageId: 'noVBindAndSpread' }]
     },
     // 混合普通属性、v-bind、spread
     {
@@ -94,7 +94,7 @@ ruleTester.run("no-v-bind-and-spread", rule, {
         const other = { class: 'b' }
         const el = <input type="text" v-bind={attrs} {...other} />
       `,
-      errors: [{ messageId: "noVBindAndSpread" }]
+      errors: [{ messageId: 'noVBindAndSpread' }]
     }
   ]
 })

@@ -11,8 +11,8 @@
  * 降低可读性，容易误判元素的嵌套层级。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /**
  * 获取指定行文本的行首缩进长度。
@@ -22,21 +22,21 @@ import { createRule } from "../utils/index.js"
  * @returns 缩进空格数
  */
 function getLineIndent(lines: readonly string[], line: number): number {
-  const text = lines[line - 1] ?? ""
+  const text = lines[line - 1] ?? ''
   return text.match(/^(\s*)/)?.[1].length ?? 0
 }
 
 export default createRule({
-  name: "jsx-closing-tag-location",
+  name: 'jsx-closing-tag-location',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "JSX 闭合标签应与开始标签对齐"
+      description: 'JSX 闭合标签应与开始标签对齐'
     },
     messages: {
-      closingTagLocation: "闭合标签应与开始标签对齐"
+      closingTagLocation: '闭合标签应与开始标签对齐'
     },
-    fixable: "whitespace",
+    fixable: 'whitespace',
     schema: []
   },
   create(context) {
@@ -71,11 +71,11 @@ export default createRule({
 
         context.report({
           node: closingElement,
-          messageId: "closingTagLocation",
+          messageId: 'closingTagLocation',
           fix(fixer) {
             return fixer.replaceTextRange(
               [lineStartOffset, closingStart],
-              " ".repeat(openingIndent)
+              ' '.repeat(openingIndent)
             )
           }
         })

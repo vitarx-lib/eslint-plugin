@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-async-lifecycle-call.js"
+import rule from '../../src/rules/no-async-lifecycle-call.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-async-lifecycle-call", rule, {
+createRuleTester().run('no-async-lifecycle-call', rule, {
   valid: [
     // 同步函数中调用生命周期钩子
     `import { onMounted } from 'vitarx'
@@ -56,7 +56,7 @@ function App() {
 async function init() {
   onMounted(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // async 箭头函数中调用生命周期钩子
     {
@@ -64,7 +64,7 @@ async function init() {
 const init = async () => {
   onInit(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // async 函数表达式中调用生命周期钩子
     {
@@ -72,7 +72,7 @@ const init = async () => {
 const init = async function () {
   onShow(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // 嵌套 async 函数中调用生命周期钩子
     {
@@ -83,7 +83,7 @@ async function outer() {
   }
   await inner()
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // 命名空间导入在 async 函数中调用
     {
@@ -91,7 +91,7 @@ async function outer() {
 async function init() {
   vx.onMounted(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // 同步函数定义在 async 函数内部，调用生命周期钩子
     {
@@ -102,7 +102,7 @@ async function init() {
   }
   helper()
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // 别名导入在 async 函数中调用
     {
@@ -110,7 +110,7 @@ async function init() {
 async function init() {
   mounted(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // @vitarx/core 子包导入在 async 函数中调用
     {
@@ -118,7 +118,7 @@ async function init() {
 async function init() {
   onMounted(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // async 边界回调：Promise.then 回调中调用生命周期钩子
     {
@@ -128,7 +128,7 @@ async function init() {
     onMounted(() => {})
   })
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // onDispose 在 async 函数中调用
     {
@@ -136,7 +136,7 @@ async function init() {
 async function init() {
   onDispose(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     },
     // onError 在 async 函数中调用
     {
@@ -144,7 +144,7 @@ async function init() {
 async function init() {
   onError(() => {})
 }`,
-      errors: [{ messageId: "asyncLifecycleCall" }]
+      errors: [{ messageId: 'asyncLifecycleCall' }]
     }
   ]
 })

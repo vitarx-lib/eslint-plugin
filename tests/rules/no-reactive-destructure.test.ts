@@ -2,10 +2,10 @@
  * no-reactive-destructure 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-reactive-destructure.js"
+import rule from '../../src/rules/no-reactive-destructure.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-reactive-destructure", rule, {
+createRuleTester().run('no-reactive-destructure', rule, {
   valid: [
     // 使用 toRefs 解构是正确的
     {
@@ -83,7 +83,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         import { reactive } from 'vitarx'
         const { name } = reactive({ name: '张三' })
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'reactive' } }]
     },
     // 直接调用 shallowReactive 并解构
     {
@@ -91,7 +91,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         import { shallowReactive } from 'vitarx'
         const { name } = shallowReactive({ name: '张三' })
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "shallowReactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'shallowReactive' } }]
     },
     // 解构 reactive 变量
     {
@@ -100,7 +100,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         const state = reactive({ name: '张三' })
         const { name } = state
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'reactive' } }]
     },
     // 解构 shallowReactive 变量
     {
@@ -109,7 +109,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         const state = shallowReactive({ name: '张三' })
         const { name } = state
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "shallowReactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'shallowReactive' } }]
     },
     // 命名空间导入 + 直接调用解构
     {
@@ -117,7 +117,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         import * as vx from 'vitarx'
         const { name } = vx.reactive({ name: '张三' })
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'reactive' } }]
     },
     // 别名导入 + 解构变量
     {
@@ -126,7 +126,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         const s = r({})
         const { a } = s
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'reactive' } }]
     },
     // @vitarx/core 子包导入 + 直接调用解构
     {
@@ -134,7 +134,7 @@ createRuleTester().run("no-reactive-destructure", rule, {
         import { reactive } from '@vitarx/core'
         const { a } = reactive({})
       `,
-      errors: [{ messageId: "noDestructure", data: { api: "reactive" } }]
+      errors: [{ messageId: 'noDestructure', data: { api: 'reactive' } }]
     }
   ]
 })

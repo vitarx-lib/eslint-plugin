@@ -11,17 +11,17 @@
  * 会直接返回原值，不会创建响应式代理，导致响应性丢失。
  */
 
-import { createRule, createVitarxContext, isPrimitiveLiteral } from "../utils/index.js"
+import { createRule, createVitarxContext, isPrimitiveLiteral } from '../utils/index.js'
 
 export default createRule({
-  name: "prefer-ref-for-primitive",
+  name: 'prefer-ref-for-primitive',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "reactive 不支持基本类型值，请使用 ref 代替"
+      description: 'reactive 不支持基本类型值，请使用 ref 代替'
     },
     messages: {
-      preferRef: "reactive 不支持基本类型值，请使用 ref 代替"
+      preferRef: 'reactive 不支持基本类型值，请使用 ref 代替'
     },
     schema: []
   },
@@ -30,7 +30,7 @@ export default createRule({
 
     return {
       CallExpression(node) {
-        if (!vitarxContext.isApiCall(node, "reactive")) return
+        if (!vitarxContext.isApiCall(node, 'reactive')) return
 
         // 无参数时不检测
         if (node.arguments.length === 0) return
@@ -39,7 +39,7 @@ export default createRule({
         if (isPrimitiveLiteral(firstArg)) {
           context.report({
             node,
-            messageId: "preferRef"
+            messageId: 'preferRef'
           })
         }
       }

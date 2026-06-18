@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/require-for-key.js"
+import rule from '../../src/rules/require-for-key.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("require-for-key", rule, {
+createRuleTester().run('require-for-key', rule, {
   valid: [
     // 有 key 属性（字符串形式）
     {
@@ -115,7 +115,7 @@ createRuleTester().run("require-for-key", rule, {
           return <For each={items}>{(item) => <div>{item.name}</div>}</For>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 别名导入缺少 key
     {
@@ -126,7 +126,7 @@ createRuleTester().run("require-for-key", rule, {
           return <ForList each={items}>{(item) => <div />}</ForList>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 有其他属性但缺少 key
     {
@@ -137,7 +137,7 @@ createRuleTester().run("require-for-key", rule, {
           return <For each={items} onEnter={() => {}}>{(item) => <div />}</For>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 自闭合标签缺少 key
     {
@@ -148,7 +148,7 @@ createRuleTester().run("require-for-key", rule, {
           return <For each={items} children={(item) => <div />} />
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 命名空间导入缺少 key
     {
@@ -159,7 +159,7 @@ createRuleTester().run("require-for-key", rule, {
           return <vx.For each={items}>{(item) => <div>{item.name}</div>}</vx.For>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 命名空间导入（别名）缺少 key
     {
@@ -170,7 +170,7 @@ createRuleTester().run("require-for-key", rule, {
           return <Vx.For each={items}>{(item) => <div />}</Vx.For>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // 别名导入（For as F）缺少 key
     {
@@ -180,7 +180,7 @@ createRuleTester().run("require-for-key", rule, {
           return <F each={[]}>{() => <div />}</F>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     },
     // @vitarx/core 子包导入缺少 key
     {
@@ -190,7 +190,7 @@ createRuleTester().run("require-for-key", rule, {
           return <For each={[]}>{() => <div />}</For>
         }
       `,
-      errors: [{ messageId: "missingKey" }]
+      errors: [{ messageId: 'missingKey' }]
     }
   ]
 })

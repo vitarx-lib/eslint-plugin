@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-define-expose-in-builder.js"
+import rule from '../../src/rules/no-define-expose-in-builder.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-define-expose-in-builder", rule, {
+createRuleTester().run('no-define-expose-in-builder', rule, {
   valid: [
     // 普通函数组件中使用 defineExpose
     `import { defineExpose } from 'vitarx'
@@ -80,7 +80,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
         defineExpose({ method: () => {} })
         return null
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     },
     // builder 回调（无参数）中直接调用 defineExpose
     {
@@ -89,7 +89,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
         defineExpose({ method: () => {} })
         return null
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     },
     // 命名空间导入
     {
@@ -98,7 +98,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
         vx.defineExpose({ method: () => {} })
         return null
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     },
     // 别名导入
     {
@@ -107,7 +107,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
         de({ method: () => {} })
         return null
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     },
     // 嵌套 builder：内层 builder 回调中的 defineExpose 应报告
     {
@@ -119,7 +119,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
         })
         return null
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     },
     // 别名导入：builder 回调中调用 defineExpose
     {
@@ -127,7 +127,7 @@ createRuleTester().run("no-define-expose-in-builder", rule, {
       b(() => {
         de({})
       })`,
-      errors: [{ messageId: "noDefineExposeInBuilder" }]
+      errors: [{ messageId: 'noDefineExposeInBuilder' }]
     }
   ]
 })

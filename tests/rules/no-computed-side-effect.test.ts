@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-computed-side-effect.js"
+import rule from '../../src/rules/no-computed-side-effect.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-computed-side-effect", rule, {
+createRuleTester().run('no-computed-side-effect', rule, {
   valid: [
     // 纯函数 computed
     `import { computed, ref } from 'vitarx'
@@ -113,7 +113,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         count.value++
         return count.value * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // computed 中赋值成员属性
     {
@@ -123,7 +123,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         state.count = 10
         return state.count * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // computed 中计算属性访问的赋值
     {
@@ -134,7 +134,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         state[key] = 10
         return state.count * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 命名空间导入
     {
@@ -144,7 +144,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         state.count++
         return state.count * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 别名导入
     {
@@ -154,7 +154,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         state.count = 10
         return state.count * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 复合赋值运算符
     {
@@ -164,7 +164,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         state.count += 10
         return state.count * 2
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 嵌套 computed：内层 computed 的 getter 中的副作用应报告
     {
@@ -177,7 +177,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
         })
         return inner.value
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 对象形式 computed 的 getter 中产生副作用应报告
     {
@@ -189,7 +189,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
           return state.count * 2
         }
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     },
     // 别名导入 + computed 中赋值成员属性
     {
@@ -198,7 +198,7 @@ createRuleTester().run("no-computed-side-effect", rule, {
       c(() => {
         s.count = 1
       })`,
-      errors: [{ messageId: "noSideEffect" }]
+      errors: [{ messageId: 'noSideEffect' }]
     }
   ]
 })

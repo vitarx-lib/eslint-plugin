@@ -11,8 +11,8 @@
  * 统一缩进便于快速识别属性归属和层级。
  */
 
-import type { TSESLint, TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESLint, TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 规则选项接口 */
 interface IndentPropsOptions {
@@ -20,7 +20,7 @@ interface IndentPropsOptions {
 }
 
 /** 规则上下文类型 */
-type RuleContext = TSESLint.RuleContext<"wrongIndent", readonly unknown[]>
+type RuleContext = TSESLint.RuleContext<'wrongIndent', readonly unknown[]>
 
 /**
  * 从规则选项解析配置，填充默认值。
@@ -32,7 +32,7 @@ type RuleContext = TSESLint.RuleContext<"wrongIndent", readonly unknown[]>
  */
 function resolveOptions(options: readonly unknown[]): Required<IndentPropsOptions> {
   const first = options[0]
-  if (typeof first === "number") {
+  if (typeof first === 'number') {
     return { indentMode: first }
   }
   const obj = (first ?? {}) as IndentPropsOptions
@@ -47,7 +47,7 @@ function resolveOptions(options: readonly unknown[]): Required<IndentPropsOption
  * @returns 缩进空格数
  */
 function getLineIndent(lines: readonly string[], line: number): number {
-  const text = lines[line - 1] ?? ""
+  const text = lines[line - 1] ?? ''
   return text.match(/^(\s*)/)?.[1].length ?? 0
 }
 
@@ -73,7 +73,7 @@ function checkAttrIndent(
       start: { line: attrLine, column: 0 },
       end: { line: attrLine, column: actualIndent }
     },
-    messageId: "wrongIndent",
+    messageId: 'wrongIndent',
     data: { expected: expectedIndent, actual: actualIndent },
     fix(fixer) {
       const lineStartOffset = context.sourceCode.getIndexFromLoc({
@@ -82,34 +82,34 @@ function checkAttrIndent(
       })
       return fixer.replaceTextRange(
         [lineStartOffset, lineStartOffset + actualIndent],
-        " ".repeat(expectedIndent)
+        ' '.repeat(expectedIndent)
       )
     }
   })
 }
 
 export default createRule({
-  name: "jsx-indent-props",
+  name: 'jsx-indent-props',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "JSX 属性缩进规范"
+      description: 'JSX 属性缩进规范'
     },
     messages: {
-      wrongIndent: "属性期望缩进 {{expected}} 个空格，但实际为 {{actual}} 个空格"
+      wrongIndent: '属性期望缩进 {{expected}} 个空格，但实际为 {{actual}} 个空格'
     },
-    fixable: "whitespace",
+    fixable: 'whitespace',
     schema: [
       {
         oneOf: [
           {
-            type: "number",
+            type: 'number',
             enum: [2, 4]
           },
           {
-            type: "object",
+            type: 'object',
             properties: {
-              indentMode: { type: "number", enum: [2, 4] }
+              indentMode: { type: 'number', enum: [2, 4] }
             },
             additionalProperties: false
           }

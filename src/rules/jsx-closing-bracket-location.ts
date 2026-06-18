@@ -11,11 +11,11 @@
  * 统一为与开始标签对齐的风格，便于快速识别元素边界。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { createRule } from '../utils/index.js'
 
 /** 闭合括号位置策略 */
-type BracketLocation = "line-aligned" | "tag-aligned" | "after-props" | "props-aligned"
+type BracketLocation = 'line-aligned' | 'tag-aligned' | 'after-props' | 'props-aligned'
 
 /** 规则选项对象形式 */
 interface LocationOptionObject {
@@ -34,14 +34,14 @@ interface LocationOptionObject {
  */
 function resolveLocation(options: readonly unknown[]): BracketLocation {
   const first = options[0]
-  if (typeof first === "string") {
+  if (typeof first === 'string') {
     return first as BracketLocation
   }
-  if (first !== null && typeof first === "object") {
+  if (first !== null && typeof first === 'object') {
     const loc = (first as LocationOptionObject).location
     if (loc !== undefined) return loc
   }
-  return "line-aligned"
+  return 'line-aligned'
 }
 
 /**
@@ -52,7 +52,7 @@ function resolveLocation(options: readonly unknown[]): BracketLocation {
  * @returns 缩进空格数
  */
 function getLineIndent(lines: readonly string[], line: number): number {
-  const text = lines[line - 1] ?? ""
+  const text = lines[line - 1] ?? ''
   return text.match(/^(\s*)/)?.[1].length ?? 0
 }
 
@@ -81,29 +81,29 @@ function getBracketStart(node: TSESTree.JSXOpeningElement): number {
 }
 
 export default createRule({
-  name: "jsx-closing-bracket-location",
+  name: 'jsx-closing-bracket-location',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "JSX 闭合括号位置一致性"
+      description: 'JSX 闭合括号位置一致性'
     },
     messages: {
-      closingBracketLocation: "闭合括号应与开始标签对齐"
+      closingBracketLocation: '闭合括号应与开始标签对齐'
     },
-    fixable: "whitespace",
+    fixable: 'whitespace',
     schema: [
       {
         oneOf: [
           {
-            type: "string",
-            enum: ["line-aligned", "tag-aligned", "after-props", "props-aligned"]
+            type: 'string',
+            enum: ['line-aligned', 'tag-aligned', 'after-props', 'props-aligned']
           },
           {
-            type: "object",
+            type: 'object',
             properties: {
               location: {
-                type: "string",
-                enum: ["line-aligned", "tag-aligned", "after-props", "props-aligned"]
+                type: 'string',
+                enum: ['line-aligned', 'tag-aligned', 'after-props', 'props-aligned']
               }
             },
             additionalProperties: false
@@ -143,7 +143,7 @@ export default createRule({
 
         // 生成 fix 前缀
         // after-props 紧跟属性后（同一行，用空格）；其余策略均换行+缩进
-        const prefix = location === "after-props" ? " " : "\n" + " ".repeat(expected.column)
+        const prefix = location === 'after-props' ? ' ' : '\n' + ' '.repeat(expected.column)
 
         const lastAttrEnd = lastAttr.range[1]
         const bracketStart = getBracketStart(node)
@@ -157,11 +157,11 @@ export default createRule({
               column: bracketColumn + (node.selfClosing ? 2 : 1)
             }
           },
-          messageId: "closingBracketLocation",
+          messageId: 'closingBracketLocation',
           fix(fixer) {
             // 检查最后属性到闭合括号之间是否包含注释，避免 fix 删除注释
             const rangeText = context.sourceCode.text.slice(lastAttrEnd, bracketStart)
-            if (rangeText.includes("//") || rangeText.includes("/*")) {
+            if (rangeText.includes('//') || rangeText.includes('/*')) {
               return null
             }
             return fixer.replaceTextRange([lastAttrEnd, bracketStart], prefix)
@@ -189,16 +189,16 @@ function computeExpectedLocation(
   const tagStartLine = node.loc.start.line
   const lastAttrEndLine = lastAttr.loc.end.line
 
-  if (location === "line-aligned") {
+  if (location === 'line-aligned') {
     // 与开始标签行首对齐，在新行
     const tagIndent = getLineIndent(lines, tagStartLine)
     return { line: lastAttrEndLine + 1, column: tagIndent }
   }
-  if (location === "tag-aligned") {
+  if (location === 'tag-aligned') {
     // 与开始标签的 < 对齐（在新行，列号与开始标签起始列一致）
     return { line: lastAttrEndLine + 1, column: node.loc.start.column }
   }
-  if (location === "after-props") {
+  if (location === 'after-props') {
     // 紧跟最后一个属性之后（同一行）
     return { line: lastAttrEndLine, column: lastAttr.loc.end.column + 1 }
   }

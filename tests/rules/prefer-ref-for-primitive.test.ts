@@ -2,10 +2,10 @@
  * prefer-ref-for-primitive 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/prefer-ref-for-primitive.js"
+import rule from '../../src/rules/prefer-ref-for-primitive.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("prefer-ref-for-primitive", rule, {
+createRuleTester().run('prefer-ref-for-primitive', rule, {
   valid: [
     // 传入对象
     {
@@ -79,7 +79,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const count = reactive(123)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入字符串
     {
@@ -87,7 +87,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const name = reactive("hello")
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入布尔值
     {
@@ -95,7 +95,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const flag = reactive(true)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入 null
     {
@@ -103,7 +103,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const state = reactive(null)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入模板字符串
     {
@@ -111,7 +111,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const name = reactive(\`hello\`)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入负数字面量
     {
@@ -119,7 +119,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const count = reactive(-1)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 传入 BigInt 字面量
     {
@@ -127,7 +127,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive } from 'vitarx'
         const big = reactive(1n)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 命名空间导入 + 基本类型
     {
@@ -135,7 +135,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import * as vx from 'vitarx'
         const count = vx.reactive(123)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     },
     // 别名导入 + 基本类型
     {
@@ -143,7 +143,7 @@ createRuleTester().run("prefer-ref-for-primitive", rule, {
         import { reactive as r } from 'vitarx'
         r(123)
       `,
-      errors: [{ messageId: "preferRef" }]
+      errors: [{ messageId: 'preferRef' }]
     }
   ]
 })

@@ -2,12 +2,12 @@
  * valid-v-bind 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/valid-v-bind.js"
+import rule from '../../src/rules/valid-v-bind.js'
+import { createRuleTester } from '../test-utils.js'
 
 const ruleTester = createRuleTester()
 
-ruleTester.run("valid-v-bind", rule, {
+ruleTester.run('valid-v-bind', rule, {
   valid: [
     // 变量，无法确定类型
     {
@@ -100,35 +100,35 @@ ruleTester.run("valid-v-bind", rule, {
       code: `
         const el = <input v-bind={123} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // 字符串字面量
     {
       code: `
         const el = <input v-bind={"string"} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // 布尔字面量
     {
       code: `
         const el = <input v-bind={true} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // null 字面量
     {
       code: `
         const el = <input v-bind={null} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // 直接字符串字面量（v-bind="string"）
     {
       code: `
         const el = <input v-bind="string" />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // 数组形式，第二项是字符串字面量
     {
@@ -136,7 +136,7 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, "exclude"]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 数组形式，第二项是数字字面量
     {
@@ -144,7 +144,7 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, 123]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 数组形式，第二项是布尔字面量
     {
@@ -152,7 +152,7 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, true]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 数组形式，第二项是 null 字面量
     {
@@ -160,7 +160,7 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, null]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 数组形式，第二项是对象字面量（不是数组）
     {
@@ -168,7 +168,7 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, { key: 'val' }]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 数组形式，第二项是模板字符串
     {
@@ -176,21 +176,21 @@ ruleTester.run("valid-v-bind", rule, {
         const attrs = { id: 'a' }
         const el = <input v-bind={[attrs, \`exclude\`]} />
       `,
-      errors: [{ messageId: "invalidVBindExclude" }]
+      errors: [{ messageId: 'invalidVBindExclude' }]
     },
     // 模板字符串字面量
     {
       code: `
         const el = <input v-bind={\`str\`} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     },
     // 一元负号表达式（负数字面量）
     {
       code: `
         const el = <input v-bind={-1} />
       `,
-      errors: [{ messageId: "invalidVBind" }]
+      errors: [{ messageId: 'invalidVBind' }]
     }
   ]
 })

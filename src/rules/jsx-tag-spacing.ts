@@ -11,12 +11,12 @@
  * 统一为 `<Comp />` 形式可提升代码可读性。
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import type { RuleContext, RuleFixer } from "@typescript-eslint/utils/ts-eslint"
-import { createRule } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import type { RuleContext, RuleFixer } from '@typescript-eslint/utils/ts-eslint'
+import { createRule } from '../utils/index.js'
 
 /** 空格策略 */
-type SpacingOption = "always" | "never" | "allow"
+type SpacingOption = 'always' | 'never' | 'allow'
 
 /** 规则选项 */
 export interface RuleOptions {
@@ -24,7 +24,7 @@ export interface RuleOptions {
 }
 
 /** 规则消息 ID */
-type MessageIds = "beforeSelfClosing"
+type MessageIds = 'beforeSelfClosing'
 
 /**
  * 查找指定位置之前的连续空白字符范围。
@@ -64,52 +64,52 @@ function checkBeforeSelfClosing(
   option: SpacingOption,
   context: RuleContext<MessageIds, readonly [RuleOptions]>
 ): void {
-  if (option === "allow") return
+  if (option === 'allow') return
 
   // `/` 位于 range[1] - 2（range[1] 为 `>` 之后的位置）
   const slashIndex = node.range[1] - 2
   const charBeforeSlash = text[slashIndex - 1]
   const hasWhitespace = charBeforeSlash !== undefined && /\s/.test(charBeforeSlash)
 
-  if (option === "always" && !hasWhitespace) {
+  if (option === 'always' && !hasWhitespace) {
     // `/>` 前缺少空格，插入空格
     context.report({
       node,
-      messageId: "beforeSelfClosing",
-      fix: (fixer: RuleFixer) => fixer.replaceTextRange([slashIndex, node.range[1]], " />")
+      messageId: 'beforeSelfClosing',
+      fix: (fixer: RuleFixer) => fixer.replaceTextRange([slashIndex, node.range[1]], ' />')
     })
     return
   }
 
-  if (option === "never" && hasWhitespace) {
+  if (option === 'never' && hasWhitespace) {
     // `/>` 前有多余空格，移除
     const wsRange = findWhitespaceBefore(text, slashIndex)
     if (wsRange === null) return
     context.report({
       node,
-      messageId: "beforeSelfClosing",
-      fix: (fixer: RuleFixer) => fixer.replaceTextRange(wsRange, "")
+      messageId: 'beforeSelfClosing',
+      fix: (fixer: RuleFixer) => fixer.replaceTextRange(wsRange, '')
     })
   }
 }
 
 export default createRule<readonly [RuleOptions], MessageIds>({
-  name: "jsx-tag-spacing",
+  name: 'jsx-tag-spacing',
   meta: {
-    type: "layout",
+    type: 'layout',
     docs: {
-      description: "统一 JSX 标签内的空格规范，自闭合标签 /> 前应有一个空格"
+      description: '统一 JSX 标签内的空格规范，自闭合标签 /> 前应有一个空格'
     },
-    fixable: "whitespace",
-    defaultOptions: [{ beforeSelfClosing: "always" }],
+    fixable: 'whitespace',
+    defaultOptions: [{ beforeSelfClosing: 'always' }],
     messages: {
-      beforeSelfClosing: "自闭合标签的 / 前应有一个空格"
+      beforeSelfClosing: '自闭合标签的 / 前应有一个空格'
     },
     schema: [
       {
-        type: "object",
+        type: 'object',
         properties: {
-          beforeSelfClosing: { type: "string", enum: ["always", "never", "allow"] }
+          beforeSelfClosing: { type: 'string', enum: ['always', 'never', 'allow'] }
         },
         additionalProperties: false
       }
@@ -126,7 +126,7 @@ export default createRule<readonly [RuleOptions], MessageIds>({
        */
       JSXOpeningElement(node: TSESTree.JSXOpeningElement): void {
         if (!node.selfClosing) return
-        checkBeforeSelfClosing(node, text, beforeSelfClosing ?? "always", context)
+        checkBeforeSelfClosing(node, text, beforeSelfClosing ?? 'always', context)
       }
     }
   }

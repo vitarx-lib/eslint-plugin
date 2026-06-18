@@ -7,11 +7,11 @@
  * - 不关心回调函数本身是否为 async
  */
 
-import type { TSESTree } from "@typescript-eslint/utils"
-import { createRule, createVitarxContext, findAsyncApiCall } from "../utils/index.js"
+import type { TSESTree } from '@typescript-eslint/utils'
+import { createRule, createVitarxContext, findAsyncApiCall } from '../utils/index.js'
 
 /** provide / inject API 名称集合 */
-const PROVIDE_INJECT_APIS = ["provide", "inject"] as const
+const PROVIDE_INJECT_APIS = ['provide', 'inject'] as const
 
 /**
  * 创建 provide/inject async 调用检测规则。
@@ -19,15 +19,15 @@ const PROVIDE_INJECT_APIS = ["provide", "inject"] as const
  * provide/inject 必须在组件函数体的同步执行阶段调用，
  * 在 async 函数中调用会无法正确注册或获取依赖注入的值。
  */
-export default createRule<[], "asyncProvideInject">({
-  name: "no-async-provide-inject",
+export default createRule<[], 'asyncProvideInject'>({
+  name: 'no-async-provide-inject',
   meta: {
-    type: "problem",
+    type: 'problem',
     docs: {
-      description: "禁止在 async 函数中调用 provide 或 inject"
+      description: '禁止在 async 函数中调用 provide 或 inject'
     },
     messages: {
-      asyncProvideInject: "{{api}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用"
+      asyncProvideInject: '{{api}} 必须在组件函数体的同步执行阶段调用，不能在 async 函数中使用'
     },
     schema: []
   },
@@ -44,7 +44,7 @@ export default createRule<[], "asyncProvideInject">({
         if (apiName !== undefined) {
           context.report({
             node,
-            messageId: "asyncProvideInject",
+            messageId: 'asyncProvideInject',
             data: { api: apiName }
           })
         }

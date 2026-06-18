@@ -1,7 +1,7 @@
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-async-provide-inject.js"
+import rule from '../../src/rules/no-async-provide-inject.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-async-provide-inject", rule, {
+createRuleTester().run('no-async-provide-inject', rule, {
   valid: [
     // 同步函数中调用 provide
     `import { provide } from 'vitarx'
@@ -62,7 +62,7 @@ function App() {
 async function setup() {
   provide('key', 'value')
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // async 函数声明中调用 inject
     {
@@ -70,7 +70,7 @@ async function setup() {
 async function setup() {
   const value = inject('key')
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // async 箭头函数中调用 provide
     {
@@ -78,7 +78,7 @@ async function setup() {
 const setup = async () => {
   provide('key', 'value')
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // async 函数表达式中调用 inject
     {
@@ -86,7 +86,7 @@ const setup = async () => {
 const setup = async function () {
   const value = inject('key')
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // 嵌套 async 函数中调用 provide
     {
@@ -97,7 +97,7 @@ async function outer() {
   }
   await inner()
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // 命名空间导入在 async 函数中调用
     {
@@ -105,7 +105,7 @@ async function outer() {
 async function setup() {
   vx.provide('key', 'value')
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // 同步函数定义在 async 函数内部，调用 inject
     {
@@ -116,7 +116,7 @@ async function setup() {
   }
   helper()
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // 别名导入在 async 函数中调用
     {
@@ -124,7 +124,7 @@ async function setup() {
 async function f() {
   prov('k', 1)
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     },
     // async 边界回调：Promise.then 回调中调用 provide
     {
@@ -134,7 +134,7 @@ async function f() {
     provide('k', 1)
   })
 }`,
-      errors: [{ messageId: "asyncProvideInject" }]
+      errors: [{ messageId: 'asyncProvideInject' }]
     }
   ]
 })

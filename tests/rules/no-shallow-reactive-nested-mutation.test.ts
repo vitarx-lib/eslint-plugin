@@ -2,10 +2,10 @@
  * no-shallow-reactive-nested-mutation 规则测试。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/no-shallow-reactive-nested-mutation.js"
+import rule from '../../src/rules/no-shallow-reactive-nested-mutation.js'
+import { createRuleTester } from '../test-utils.js'
 
-createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
+createRuleTester().run('no-shallow-reactive-nested-mutation', rule, {
   valid: [
     // 修改根级属性是合法的
     {
@@ -71,7 +71,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = shallowReactive({ nested: { name: '张三' } })
         state.nested.name = '李四'
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 修改三层嵌套属性
     {
@@ -80,7 +80,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = shallowReactive({ a: { b: { c: 1 } } })
         state.a.b.c = 2
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 更新嵌套属性
     {
@@ -89,7 +89,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = shallowReactive({ nested: { count: 0 } })
         state.nested.count++
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 命名空间导入 + 嵌套修改
     {
@@ -98,7 +98,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = vx.shallowReactive({ nested: { name: '张三' } })
         state.nested.name = '李四'
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 更新表达式的 -- 形式
     {
@@ -107,7 +107,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = shallowReactive({ nested: { count: 0 } })
         state.nested.count--
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 别名导入 + 嵌套修改
     {
@@ -116,7 +116,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const s = sr({})
         s.nested.name = 'x'
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     },
     // 计算属性访问的嵌套修改
     {
@@ -125,7 +125,7 @@ createRuleTester().run("no-shallow-reactive-nested-mutation", rule, {
         const state = shallowReactive({ nested: { name: '' } })
         state['nested'].name = 'x'
       `,
-      errors: [{ messageId: "noShallowReactiveNestedMutation" }]
+      errors: [{ messageId: 'noShallowReactiveNestedMutation' }]
     }
   ]
 })

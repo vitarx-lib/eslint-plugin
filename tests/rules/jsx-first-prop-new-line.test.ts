@@ -2,12 +2,12 @@
  * jsx-first-prop-new-line 规则测试模块。
  */
 
-import { createRuleTester } from "../test-utils.js"
-import rule from "../../src/rules/jsx-first-prop-new-line.js"
+import rule from '../../src/rules/jsx-first-prop-new-line.js'
+import { createRuleTester } from '../test-utils.js'
 
 const ruleTester = createRuleTester()
 
-ruleTester.run("jsx-first-prop-new-line", rule, {
+ruleTester.run('jsx-first-prop-new-line', rule, {
   valid: [
     // 默认 multiline-multiprop：单属性不检查
     { code: `const el = <Comp prop1={1} />` },
@@ -30,22 +30,22 @@ ruleTester.run("jsx-first-prop-new-line", rule, {
     // always 模式：第一个属性已换行
     {
       code: `const el = <Comp\n  prop1={1} />`,
-      options: ["always"]
+      options: ['always']
     },
     // never 模式：第一个属性在同一行
     {
       code: `const el = <Comp prop1={1}\n  prop2={2} />`,
-      options: ["never"]
+      options: ['never']
     },
     // multiline 模式：单行不检查
     {
       code: `const el = <Comp prop1={1} prop2={2} />`,
-      options: ["multiline"]
+      options: ['multiline']
     },
     // multiline 模式：多行且第一个属性已换行
     {
       code: `const el = <Comp\n  prop1={1}\n  prop2={2} />`,
-      options: ["multiline"]
+      options: ['multiline']
     }
   ],
   invalid: [
@@ -56,7 +56,7 @@ ruleTester.run("jsx-first-prop-new-line", rule, {
       output: `const el = <Comp
   prop1={1}
   prop2={2} />`,
-      errors: [{ messageId: "firstPropNewLine" }]
+      errors: [{ messageId: 'firstPropNewLine' }]
     },
     // 默认 multiline-multiprop：三个属性，第一个未换行
     {
@@ -65,21 +65,21 @@ ruleTester.run("jsx-first-prop-new-line", rule, {
       output: `const el = <Comp
   prop1={1} prop2={2}
   prop3={3} />`,
-      errors: [{ messageId: "firstPropNewLine" }]
+      errors: [{ messageId: 'firstPropNewLine' }]
     },
     // always 模式：第一个属性在同一行
     {
       code: `const el = <Comp prop1={1} />`,
       output: `const el = <Comp\n  prop1={1} />`,
-      options: ["always"],
-      errors: [{ messageId: "firstPropNewLine" }]
+      options: ['always'],
+      errors: [{ messageId: 'firstPropNewLine' }]
     },
     // never 模式：第一个属性已换行，应合并到同一行
     {
       code: `const el = <Comp\n  prop1={1} />`,
       output: `const el = <Comp prop1={1} />`,
-      options: ["never"],
-      errors: [{ messageId: "firstPropNewLine" }]
+      options: ['never'],
+      errors: [{ messageId: 'firstPropNewLine' }]
     },
     // multiline 模式：多行且第一个属性未换行
     {
@@ -88,8 +88,8 @@ ruleTester.run("jsx-first-prop-new-line", rule, {
       output: `const el = <Comp
   prop1={1}
   prop2={2} />`,
-      options: ["multiline"],
-      errors: [{ messageId: "firstPropNewLine" }]
+      options: ['multiline'],
+      errors: [{ messageId: 'firstPropNewLine' }]
     }
   ]
 })

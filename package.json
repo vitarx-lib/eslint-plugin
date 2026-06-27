@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-vitarx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official ESLint plugin for Vitarx framework.",
   "author": "ZhuChongLin <8210856@qq.com>",
   "license": "MIT",

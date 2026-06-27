@@ -91,10 +91,95 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
         const c = r(0)
         const el = <div>{c}</div>
       `
+    },
+    // 复合表达式中 ref.value 是必需的：框架仅对简单标识符自动解包，
+    // 不会深入复合表达式内部解包，因此 .value 是访问值的正确方式。
+    // 以下用例覆盖各类复合表达式场景。
+    // 条件表达式 + 模板字面量（用户实际场景）
+    {
+      code: `
+        import { shallowRef } from 'vitarx'
+        const test = shallowRef(0)
+        const el = <div>{test.value > 0 ? \`\${test.value}秒后重试\` : '获取验证码'}</div>
+      `
+    },
+    // 二元表达式中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{count.value + 1}</div>
+      `
+    },
+    // 方法调用中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{count.value.toString()}</div>
+      `
+    },
+    // 作为函数参数时 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{fn(count.value)}</div>
+      `
+    },
+    // 逻辑表达式中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{count.value || 0}</div>
+      `
+    },
+    // 条件表达式分支中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const cond = true
+        const el = <div>{cond ? count.value : 0}</div>
+      `
+    },
+    // 一元表达式中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{!count.value}</div>
+      `
+    },
+    // 模板字面量中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{\`\${count.value}\`}</div>
+      `
+    },
+    // 数组表达式中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const el = <div>{[count.value, 1]}</div>
+      `
+    },
+    // 计算属性访问中 ref.value 是必需的
+    {
+      code: `
+        import { ref } from 'vitarx'
+        const count = ref(0)
+        const obj = { 0: 'a' }
+        const el = <div>{obj[count.value]}</div>
+      `
     }
   ],
   invalid: [
-    // ref 变量在 JSX 表达式中使用 .value
+    // ref 变量在 JSX 表达式中直接使用 .value（框架通过 accessor 自动解包，.value 多余）
     {
       code: `
         import { ref } from 'vitarx'
@@ -103,7 +188,7 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     },
-    // shallowRef 变量在 JSX 表达式中使用 .value
+    // shallowRef 变量在 JSX 表达式中直接使用 .value
     {
       code: `
         import { shallowRef } from 'vitarx'
@@ -112,7 +197,7 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     },
-    // computed 变量在 JSX 表达式中使用 .value
+    // computed 变量在 JSX 表达式中直接使用 .value
     {
       code: `
         import { ref, computed } from 'vitarx'
@@ -122,7 +207,7 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     },
-    // toRefs 解构变量在 JSX 表达式中使用 .value
+    // toRefs 解构变量在 JSX 表达式中直接使用 .value
     {
       code: `
         import { reactive, toRefs } from 'vitarx'
@@ -132,7 +217,7 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     },
-    // ref.value 在 JSX 属性值表达式中
+    // ref.value 在 JSX 属性值表达式中直接使用（Props 自动解包，.value 多余）
     {
       code: `
         import { ref } from 'vitarx'
@@ -141,95 +226,12 @@ ruleTester.run('no-ref-value-in-jsx', rule, {
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     },
-    // ref.value 在二元表达式中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{count.value + 1}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在方法调用中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{count.value.toString()}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 作为函数参数
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{fn(count.value)}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // 别名导入 + ref.value 在 JSX 中
+    // 别名导入 + ref.value 在 JSX 中直接使用
     {
       code: `
         import { ref as r } from 'vitarx'
         const c = r(0)
         const el = <div>{c.value}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在逻辑表达式中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{count.value || 0}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在条件表达式中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const cond = true
-        const el = <div>{cond ? count.value : 0}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在一元表达式中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{!count.value}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在模板字符串中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{\`\${count.value}\`}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在数组表达式中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const el = <div>{[count.value, 1]}</div>
-      `,
-      errors: [{ messageId: 'noValueInJsx' }]
-    },
-    // ref.value 在计算属性访问中
-    {
-      code: `
-        import { ref } from 'vitarx'
-        const count = ref(0)
-        const obj = { 0: 'a' }
-        const el = <div>{obj[count.value]}</div>
       `,
       errors: [{ messageId: 'noValueInJsx' }]
     }

@@ -26,10 +26,7 @@ export interface RuleOptions {
 
 /** 规则消息 ID */
 type MessageIds =
-  | 'unnecessaryCurly'
-  | 'unnecessaryCurlyChild'
-  | 'missingCurly'
-  | 'missingCurlyChild'
+  'unnecessaryCurly' | 'unnecessaryCurlyChild' | 'missingCurly' | 'missingCurlyChild'
 
 /** 双引号字符 */
 const DOUBLE_QUOTE = '"'

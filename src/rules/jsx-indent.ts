@@ -97,10 +97,7 @@ function findFirstContentLine(node: TSESTree.JSXText): number {
  */
 function checkChildIndent(
   child:
-    | TSESTree.JSXElement
-    | TSESTree.JSXText
-    | TSESTree.JSXExpressionContainer
-    | TSESTree.JSXFragment,
+    TSESTree.JSXElement | TSESTree.JSXText | TSESTree.JSXExpressionContainer | TSESTree.JSXFragment,
   parentStartLine: number,
   expectedIndent: number,
   context: RuleContext
